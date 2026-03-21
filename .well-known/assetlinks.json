@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example.uni_pinterest",
+    "sha256_cert_fingerprints": [
+      "7E:C6:C1:4F:1C:8C:9F:FF:6D:E9:A3:1F:DA:73:15:0C:12:DB:7C:81:C9:8E:E8:01:79:60:D8:38:AE:CB:34:84"
+    ]
+  }
+}]

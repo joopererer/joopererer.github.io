@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasySave</title>
+<meta name="description" content="EasySave: save images and videos from Xiaohongshu, Instagram, X and TikTok to your phone, with optional backup to your own Google Drive.">
+<style>
+:root{--bg:#faf9f7;--fg:#1d1b19;--muted:#6b6560;--line:#e6e2dd;--card:#ffffff;--accent:#c2410c;--accent-fg:#ffffff;}
+@media (prefers-color-scheme:dark){:root{--bg:#17150f;--fg:#ece8e3;--muted:#a39d96;--line:#2d2a25;--card:#1f1c17;--accent:#fb923c;--accent-fg:#1d1b19;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:48px}
+a{color:var(--accent)}
+.brand{font-weight:700;text-decoration:none;color:var(--fg)}
+.lang button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--muted);padding:2px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--fg);border-color:var(--fg)}
+h1{font-size:40px;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+h2{font-size:21px;margin:48px 0 12px}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px}
+html[data-lang=zh] .en,html[data-lang=en] .zh{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/easysave/">EasySave</a>
+  <div class="lang"><button data-set="zh">中文</button> <button data-set="en">English</button></div>
+</header>
+
+<main class="zh">
+  <h1>把喜欢的图片和视频，<br>好好存下来。</h1>
+  <p class="lead">EasySave 帮你把小红书、Instagram、X、TikTok 上的图片和视频保存到手机，保留原始画质与来源信息，并可选择备份到你自己的 Google Drive。</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/joopererer/EasySave/releases/latest">下载 Android 版</a>
+    <a class="btn" href="https://github.com/joopererer/EasySave">查看源代码</a>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>分享即保存</h3><p>在 App 里点"分享 → EasySave"，或者用悬浮气泡，一步保存整篇帖子。</p></div>
+    <div class="card"><h3>原画质</h3><p>优先获取高清原图和视频，支持 Live 图。</p></div>
+    <div class="card"><h3>记得来源</h3><p>来源链接、标题写进文件元数据，换手机也能从相册重建历史。</p></div>
+    <div class="card"><h3>后台可靠下载</h3><p>断网自动等待、断点续传，大文件也不怕中断。</p></div>
+    <div class="card"><h3>Google Drive 备份（可选）</h3><p>只上传到你自己的 Drive，EasySave 只能访问它自己创建的文件。</p></div>
+    <div class="card"><h3>无服务器、无追踪</h3><p>没有账号系统，没有统计和广告，数据只在你的设备和你的 Drive 上。</p></div>
+  </div>
+  <h2>隐私</h2>
+  <p>EasySave 不收集你的任何个人数据。详见 <a href="/easysave/privacy/">隐私政策</a>。</p>
+</main>
+
+<main class="en">
+  <h1>Keep the images and videos<br>you love.</h1>
+  <p class="lead">EasySave saves images and videos from Xiaohongshu (RedNote), Instagram, X and TikTok to your phone, in original quality with their source information, and can optionally back them up to your own Google Drive.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/joopererer/EasySave/releases/latest">Download for Android</a>
+    <a class="btn" href="https://github.com/joopererer/EasySave">Source code</a>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Share to save</h3><p>Tap Share → EasySave in any app, or use the floating bubble, to save a whole post in one step.</p></div>
+    <div class="card"><h3>Original quality</h3><p>Fetches full-resolution images and videos, including Live Photos.</p></div>
+    <div class="card"><h3>Remembers the source</h3><p>Source link and title are written into each file, so history can be rebuilt from your gallery.</p></div>
+    <div class="card"><h3>Reliable downloads</h3><p>Waits for the network and resumes where it left off, even for large files.</p></div>
+    <div class="card"><h3>Google Drive backup (optional)</h3><p>Uploads only to your own Drive; EasySave can access only the files it created.</p></div>
+    <div class="card"><h3>No servers, no tracking</h3><p>No accounts, analytics or ads. Your data stays on your device and in your Drive.</p></div>
+  </div>
+  <h2>Privacy</h2>
+  <p>EasySave does not collect any of your personal data. See the <a href="/easysave/privacy/">privacy policy</a>.</p>
+</main>
+
+<footer>
+  <a href="/easysave/privacy/"><span class="zh">隐私政策</span><span class="en">Privacy Policy</span></a>
+  <a href="https://github.com/joopererer/EasySave/issues"><span class="zh">反馈问题</span><span class="en">Report an issue</span></a>
+  <a href="mailto:joopererer@gmail.com">joopererer@gmail.com</a>
+  <span>© 2026 Jiawei LI · <a href="/">joopererer.com</a></span>
+</footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.setAttribute('data-lang',l);root.lang=l==='zh'?'zh-CN':'en';
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  var l=null;
+  try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}
+  if(l!=='zh'&&l!=='en'){l=/^zh/i.test(navigator.language||'')?'zh':'en'}
+  set(l);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+})();
+</script>
+</body>
+</html>

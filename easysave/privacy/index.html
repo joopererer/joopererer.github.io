@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasySave 隐私政策 · Privacy Policy</title>
+<meta name="description" content="EasySave privacy policy, including how the app uses Google user data (Google Drive backup).">
+<style>
+:root{--bg:#faf9f7;--fg:#1d1b19;--muted:#6b6560;--line:#e6e2dd;--card:#ffffff;--accent:#c2410c;}
+@media (prefers-color-scheme:dark){:root{--bg:#17150f;--fg:#ece8e3;--muted:#a39d96;--line:#2d2a25;--card:#1f1c17;--accent:#fb923c;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}
+a{color:var(--accent)}
+.brand{font-weight:700;text-decoration:none;color:var(--fg)}
+.lang button{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--muted);padding:2px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{color:var(--fg);border-color:var(--fg)}
+h1{font-size:28px;line-height:1.3;margin:0 0 4px}
+h2{font-size:19px;margin:32px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+.meta{color:var(--muted);font-size:14px;margin:0 0 24px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+ul{padding-left:22px}li{margin:4px 0}
+code{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+html[data-lang=zh] .en,html[data-lang=en] .zh{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/easysave/">EasySave</a>
+  <div class="lang"><button data-set="zh">中文</button> <button data-set="en">English</button></div>
+</header>
+
+<!-- ============ 中文 ============ -->
+<main class="zh">
+<h1>EasySave 隐私政策</h1>
+<p class="meta">生效日期：2026 年 11 月 28 日</p>
+
+<p class="note">简要说明：EasySave 没有自己的服务器，也不收集任何统计或广告数据。你的下载记录保存在你自己的手机上；如果你开启 Google Drive 备份，文件只会上传到<strong>你自己的</strong> Google Drive，EasySave 只能访问它自己创建的文件。</p>
+
+<h2>1. 本政策适用范围</h2>
+<p>本政策适用于 EasySave Android 应用和 EasySave 浏览器扩展（以下统称"EasySave"）。EasySave 是一个开源工具，用于把你有权访问的小红书、Instagram、X、TikTok 等平台上的公开图片和视频保存到你自己的设备上。源代码：<a href="https://github.com/joopererer/EasySave">github.com/joopererer/EasySave</a>。</p>
+
+<h2>2. 在你设备上处理的数据</h2>
+<ul>
+<li><strong>下载的媒体文件</strong>：保存到手机相册或下载目录。</li>
+<li><strong>下载记录</strong>：帖子链接、标题、作者名、下载时间等，保存在应用本地数据库中，用于"历史"页面。</li>
+<li><strong>来源信息</strong>：EasySave 会把来源链接、标题等写进媒体文件的元数据中，以便在记录丢失时从相册重建历史。</li>
+<li><strong>平台登录状态</strong>：如果你在应用内登录小红书等平台以获取可见内容，登录 Cookie 只保存在本机，只用于向该平台本身发出请求。</li>
+<li><strong>诊断日志</strong>：保存在本机，不会自动上传；只有你主动导出并分享时才会离开设备。日志中不记录 Cookie、账号或完整链接。</li>
+</ul>
+<p>以上数据都不会发送给 EasySave 的开发者或任何第三方。</p>
+
+<h2>3. Google Drive 备份与 Google 用户数据</h2>
+<p>Google Drive 备份是可选功能，只有在你点击"连接 Google Drive"并在 Google 的授权页面同意后才会启用。</p>
+<p><strong>EasySave 请求的权限：</strong></p>
+<ul>
+<li><code>openid</code>、<code>email</code>、<code>profile</code>：用于识别你连接的是哪个 Google 账号，并在应用中显示该账号（例如 j***@gmail.com）。</li>
+<li><code>drive.file</code>：仅允许 EasySave 创建文件，以及访问它自己创建的文件。EasySave <strong>无法</strong>查看、读取或修改你 Google Drive 中的其他任何文件。</li>
+</ul>
+<p><strong>如何使用这些数据：</strong></p>
+<ul>
+<li>在你的 Drive 中创建 <code>EasySave</code> 文件夹，并把你下载的媒体文件及其帖子信息（链接、标题、作者、下载时间）上传到该文件夹。</li>
+<li>读取 EasySave 自己上传的文件，用于判断是否已经备份、断点续传，以及在你需要时恢复到手机。</li>
+<li>读取 Drive 剩余存储空间，在应用中显示。</li>
+</ul>
+<p><strong>存储与共享：</strong></p>
+<ul>
+<li>EasySave 没有服务器。上传和下载都是你的手机与 Google 服务器之间的直接通信，开发者无法访问你的 Google 账号或 Drive 中的任何内容。</li>
+<li>访问令牌由 Google Play 服务管理，EasySave 只在内存中临时使用，不会写入文件或日志。</li>
+<li>EasySave 不会出售、出租或向任何第三方转让从 Google API 获得的数据，也不会将其用于广告，或用于训练任何人工智能或机器学习模型。</li>
+</ul>
+<p class="note">EasySave 对从 Google API 接收的信息的使用及向任何其他应用的转让，将遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服务用户数据政策</a>，包括其中的"有限使用"（Limited Use）要求。</p>
+
+<h2>4. 撤销授权与删除数据</h2>
+<ul>
+<li>在 EasySave 中：<strong>我的 → 云备份 → 断开连接</strong>，可以选择仅退出或同时撤销授权。</li>
+<li>也可以随时在 Google 账号中撤销：<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>。</li>
+<li>断开连接不会删除已上传到 Drive 的文件，这些文件属于你，可以在 Google Drive 中自行删除 <code>EasySave</code> 文件夹。</li>
+<li>卸载应用会删除手机上的应用数据（下载记录等）；已保存到相册的媒体文件会保留。</li>
+</ul>
+
+<h2>5. 网络请求</h2>
+<p>除你主动下载的内容平台和 Google Drive 外，EasySave 只会访问 GitHub，用于检查应用更新和解析规则更新。这些请求不包含任何个人信息。</p>
+
+<h2>6. 儿童</h2>
+<p>EasySave 不面向 13 岁以下儿童，也不会有意收集儿童的个人信息。</p>
+
+<h2>7. 你的责任</h2>
+<p>请只保存你有权保存的内容，并遵守相关平台的服务条款和著作权法律。</p>
+
+<h2>8. 政策变更</h2>
+<p>本政策如有变更，会更新本页面及生效日期；重大变更会在应用的更新说明中提示。</p>
+
+<h2>9. 联系方式</h2>
+<p>如有任何问题，请发邮件至 <a href="mailto:joopererer@gmail.com">joopererer@gmail.com</a>，或在 <a href="https://github.com/joopererer/EasySave/issues">GitHub Issues</a> 中提出。</p>
+</main>
+
+<!-- ============ English ============ -->
+<main class="en">
+<h1>EasySave Privacy Policy</h1>
+<p class="meta">Effective date: November 28, 2026</p>
+
+<p class="note">In short: EasySave has no servers and collects no analytics or advertising data. Your download history stays on your phone. If you turn on Google Drive backup, files are uploaded only to <strong>your own</strong> Google Drive, and EasySave can access only the files it created.</p>
+
+<h2>1. Scope</h2>
+<p>This policy covers the EasySave Android app and the EasySave browser extension ("EasySave"). EasySave is an open-source tool for saving public images and videos you can access on platforms such as Xiaohongshu (RedNote), Instagram, X and TikTok to your own device. Source code: <a href="https://github.com/joopererer/EasySave">github.com/joopererer/EasySave</a>.</p>
+
+<h2>2. Data processed on your device</h2>
+<ul>
+<li><strong>Downloaded media</strong>, saved to your gallery or Downloads folder.</li>
+<li><strong>Download history</strong> (post link, title, author name, download time), stored in a local database for the History screen.</li>
+<li><strong>Source information</strong>: EasySave writes the source link and title into each file's metadata so your history can be rebuilt from the gallery if records are lost.</li>
+<li><strong>Platform sign-in</strong>: if you sign in to a platform inside the app to see content available to you, its cookies stay on your device and are sent only to that platform.</li>
+<li><strong>Diagnostic logs</strong> stay on your device and are never uploaded automatically; they leave the device only if you export and share them yourself. Logs never contain cookies, accounts or full links.</li>
+</ul>
+<p>None of this data is sent to the EasySave developer or any third party.</p>
+
+<h2>3. Google Drive backup and Google user data</h2>
+<p>Google Drive backup is optional. It is enabled only after you tap "Connect Google Drive" and consent on Google's authorization screen.</p>
+<p><strong>Permissions EasySave requests:</strong></p>
+<ul>
+<li><code>openid</code>, <code>email</code>, <code>profile</code>: to identify which Google account you connected and show it in the app (for example j***@gmail.com).</li>
+<li><code>drive.file</code>: lets EasySave create files and access only the files it created. EasySave <strong>cannot</strong> see, read or change any other file in your Google Drive.</li>
+</ul>
+<p><strong>How the data is used:</strong></p>
+<ul>
+<li>To create an <code>EasySave</code> folder in your Drive and upload the media you downloaded, together with post information (link, title, author, download time).</li>
+<li>To read the files EasySave uploaded, in order to check what is already backed up, resume interrupted uploads, and restore files to your phone when you ask.</li>
+<li>To read your remaining Drive storage and show it in the app.</li>
+</ul>
+<p><strong>Storage and sharing:</strong></p>
+<ul>
+<li>EasySave has no servers. Uploads and downloads go directly between your phone and Google. The developer cannot access your Google account or anything in your Drive.</li>
+<li>Access tokens are managed by Google Play services; EasySave holds them only in memory and never writes them to files or logs.</li>
+<li>EasySave does not sell, rent or transfer data obtained from Google APIs to any third party, does not use it for advertising, and does not use it to train any AI or machine-learning model.</li>
+</ul>
+<p class="note">EasySave's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>4. Revoking access and deleting data</h2>
+<ul>
+<li>In EasySave: <strong>Me → Cloud backup → Disconnect</strong>, where you can sign out only or also revoke access.</li>
+<li>You can also revoke access at any time in your Google Account: <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</li>
+<li>Disconnecting does not delete files already uploaded to Drive. They belong to you; you can delete the <code>EasySave</code> folder in Google Drive.</li>
+<li>Uninstalling the app deletes app data on your phone (such as download history); media saved to your gallery is kept.</li>
+</ul>
+
+<h2>5. Network requests</h2>
+<p>Besides the content platforms you download from and Google Drive, EasySave contacts only GitHub, to check for app updates and parser-rule updates. These requests contain no personal information.</p>
+
+<h2>6. Children</h2>
+<p>EasySave is not directed at children under 13 and does not knowingly collect their personal information.</p>
+
+<h2>7. Your responsibility</h2>
+<p>Please save only content you have the right to save, and respect each platform's terms of service and copyright law.</p>
+
+<h2>8. Changes</h2>
+<p>If this policy changes, this page and its effective date will be updated; significant changes will also be noted in the app's release notes.</p>
+
+<h2>9. Contact</h2>
+<p>Questions? Email <a href="mailto:joopererer@gmail.com">joopererer@gmail.com</a> or open an issue on <a href="https://github.com/joopererer/EasySave/issues">GitHub</a>.</p>
+</main>
+
+<footer>© 2026 Jiawei LI · <a href="/">joopererer.com</a></footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.setAttribute('data-lang',l);root.lang=l==='zh'?'zh-CN':'en';
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  var l=null;
+  try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')}catch(e){}
+  if(l!=='zh'&&l!=='en'){l=/^zh/i.test(navigator.language||'')?'zh':'en'}
+  set(l);
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+})();
+</script>
+</body>
+</html>

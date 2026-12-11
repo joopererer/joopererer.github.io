@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>joopererer</title>
-<meta name="description" content="Jiawei LI (joopererer), software engineer in Paris. Projects including EasySave.">
+<meta name="description" content="Jiawei LI (joopererer), software engineer in Paris. Projects including UniSearch, EasySave, Video Clip Manager, ChunkReader, Topic Navigator, OnlineAlbumPlugin and open-source tools.">
 <style>
 :root{--bg:#faf9f7;--fg:#1d1b19;--muted:#6b6560;--line:#e6e2dd;--card:#ffffff;--accent:#c2410c;}
 @media (prefers-color-scheme:dark){:root{--bg:#17150f;--fg:#ece8e3;--muted:#a39d96;--line:#2d2a25;--card:#1f1c17;--accent:#fb923c;}}
@@ -14,11 +14,18 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,B
 a{color:var(--accent)}
 h1{font-size:34px;margin:0 0 6px;letter-spacing:-.01em}
 .sub{color:var(--muted);margin:0 0 40px}
-h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:36px 0 12px}
+.projects{display:flex;flex-direction:column;gap:12px}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--fg)}
 .card:hover{border-color:var(--accent)}
 .card strong{font-size:17px}
 .card span{display:block;color:var(--muted);font-size:15px}
+.card-links{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.card-links a{text-decoration:none}
+.card-links a:hover{text-decoration:underline}
+.oss-list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--muted)}
+.oss-list a{text-decoration:none;font-weight:500}
+.oss-list a:hover{text-decoration:underline}
 .links{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 20px}
 footer{margin-top:56px;color:var(--muted);font-size:14px}
 </style>
@@ -29,13 +36,67 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
   <p class="sub">joopererer · Software engineer (Android, Flutter) · Paris</p>
 
   <h2>Projects</h2>
-  <a class="card" href="/easysave/">
-    <strong>EasySave</strong>
-    <span>Save images and videos from Xiaohongshu, Instagram, X and TikTok, with optional Google Drive backup.</span>
-  </a>
+  <div class="projects">
+    <div class="card">
+      <strong>UniSearch</strong>
+      <span>Flutter mobile app for AI-assisted reverse and similarity image search across multiple engines.</span>
+      <div class="card-links">
+        <a href="https://play.google.com/store/apps/details?id=com.joopererer.unisearch">Google Play Store ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>EasySave</strong>
+      <span>Save images and videos from Xiaohongshu, Instagram, X and TikTok with embedded XMP provenance metadata and hot-updatable signed parsers.</span>
+      <div class="card-links">
+        <a href="/easysave/">Overview ↗</a>
+        <a href="https://github.com/joopererer/EasySave">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Video Clip Manager</strong>
+      <span>Desktop video clip organizer and local media management utility for fast tagging, previewing and archiving.</span>
+      <div class="card-links">
+        <a href="https://github.com/joopererer">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>ChunkReader</strong>
+      <span>Browser extension for focused long-form reading on web articles and PDFs, featuring multi-language unit counting, two-column PDF parsing, and 4 adaptive chunking strategies.</span>
+      <div class="card-links">
+        <a href="https://chromewebstore.google.com/detail/pmbhphnafmgmhhohapifibgfjponhaja">Chrome Web Store ↗</a>
+        <a href="https://github.com/joopererer/chunk-reader-extention">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Topic Navigator</strong>
+      <span>Browser extension providing a sidebar timeline, outline panel and keyword search for long AI conversations (ChatGPT, Gemini, Claude).</span>
+      <div class="card-links">
+        <a href="https://chromewebstore.google.com/detail/topic-navigator/beekbleccbdjfddegookdonfbnlbognc">Chrome Web Store ↗</a>
+        <a href="https://github.com/joopererer/topic-navigator-extention">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>OnlineAlbumPlugin</strong>
+      <span>Chrome extension for streamlined browsing and batch management of online photo albums (TypeScript / React).</span>
+      <div class="card-links">
+        <a href="https://chromewebstore.google.com/detail/mldllfmmdgpejnigbaocgmnidmakgcnm">Chrome Web Store ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <h2>More Open Source</h2>
+  <div class="oss-list">
+    More projects on <a href="https://github.com/joopererer">github.com/joopererer</a>: File Organizer (Flutter + Rust, local semantic search — source &amp; releases), UniPost (Pinterest API), UniPin, local-media-ai.
+  </div>
 
   <div class="links">
     <a href="https://github.com/joopererer">GitHub</a>
+    <a href="https://linkedin.com/in/jiawei-li-dev">LinkedIn</a>
     <a href="https://x.com/joopererer">X</a>
     <a href="mailto:joopererer@gmail.com">Email</a>
   </div>

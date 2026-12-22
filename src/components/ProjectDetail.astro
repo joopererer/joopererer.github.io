@@ -1,0 +1,82 @@
+---
+import ProjectCover from './ProjectCover.astro';
+import type { Project } from '../content/projects.ts';
+import { isPublicLink } from '../content/model.ts';
+import { routeFor, type Locale } from '../i18n/routes.ts';
+import { messages } from '../i18n/messages.ts';
+import { categoryLabels, statusLabels, linkLabels, translate } from '../i18n/site-copy.ts';
+const { project, locale } = Astro.props as { project: Project; locale: Locale };
+const t = translate(locale);
+const { cover, gallery, note, video } = project.media;
+const copy = project.copy[locale];
+const status = statusLabels[project.status][locale];
+const category = categoryLabels[project.category][locale];
+const coverPreview = cover ?? project.visual.phone;
+const sources = [...new Map([cover, ...gallery, video, project.media.icon, project.visual.phone]
+  .filter(asset => asset !== undefined).map(asset => [asset.source, asset])).values()];
+---
+<section class="detail" data-gallery>
+  <div class="crumb"><a href={routeFor(locale, { kind: 'projects' })}>← {messages[locale].projects}</a> / {project.name}</div>
+  <div class="detail-top">
+    <div>
+      <span class="status" data-status={project.status}>{status}</span>
+      <h1 class="project-title">{project.name}</h1><p>{copy.summary}</p>
+      <div class="stack">{project.technologies.map(tech => <span class="tag">{tech}</span>)}</div>
+      <div class="actions">{project.links.map(({ url, labelKey }, i) => <a class:list={['btn', { primary: i === 0 }]} href={url} target="_blank" rel="noopener noreferrer">{linkLabels[labelKey][locale]} ↗</a>)}</div>
+    </div>
+    {coverPreview ? <a class="cover-button" href={coverPreview.path} data-slide data-caption={coverPreview.title[locale]} aria-label={coverPreview.title[locale]}>
+      <ProjectCover {project} {locale} detail />
+    </a> : <ProjectCover {project} {locale} detail />}
+  </div>
+  <div class="detail-main">
+    <div>
+      <h2>{t.overview}</h2><p>{copy.overview}</p>
+      <h2 class="feature-title">{t.features}</h2><ul class="feature-list">{copy.features.map(feature => <li>{feature}</li>)}</ul>
+      {gallery.length > 0 && <section class="gallery">
+        <h2>{project.visual.heading ? t.diagrams : t.screens}</h2>
+        <div class:list={['gallery-grid', project.visual.gallery]}>
+          {gallery.map(shot => <figure class="gallery-item">
+            <a class:list={['shot-media', { portrait: shot.height > shot.width }]} href={shot.path} data-slide data-caption={shot.title[locale]}>
+              <img src={shot.path}
+                srcset={shot.preview && `${shot.preview.path} ${shot.preview.width}w, ${shot.path} ${shot.width}w`}
+                sizes={shot.preview && (shot.height > shot.width ? '(max-width: 520px) 45vw, 370px' : '(max-width: 520px) calc(100vw - 30px), 370px')}
+                alt={shot.alt[locale]} width={shot.width} height={shot.height} loading="lazy" />
+            </a>
+            <figcaption>{shot.title[locale]}</figcaption>
+          </figure>)}
+        </div>
+      </section>}
+      {note && <p class="gallery-note">{note[locale]}</p>}
+      {video && <section class="demo-video">
+        <h2>{t.demo}</h2>
+        <video src={video.path} width={video.width} height={video.height}
+          style={{ aspectRatio: video.width + ' / ' + video.height, width: 'min(100%, ' + (440 * video.width / video.height) + 'px)' }}
+          controls muted playsinline preload="none" aria-label={video.title[locale]}>
+          <a href={video.path}>{t.videoFile}</a>
+        </video>
+        <p class="gallery-note"><span data-video-error hidden>{t.videoFallback} </span><a href={video.path}>{t.videoFile}</a></p>
+      </section>}
+      {sources.length > 0 && <details class="gallery-note"><summary>{t.source}</summary>
+        <ul>{sources.map(asset => <li>
+          {isPublicLink(asset.source)
+            ? <a href={asset.source} target="_blank" rel="noopener noreferrer">{asset.title[locale]}</a>
+            : <span>{asset.title[locale]}</span>}
+          {locale === 'zh' && <> · {asset.version}</>}
+        </li>)}</ul>
+      </details>}
+    </div>
+    <aside class="info-panel"><h2>{t.details}</h2><dl>
+      <dt>{t.category}</dt><dd>{category}</dd><dt>{t.status}</dt><dd>{status}</dd>
+      <dt>{t.technology}</dt><dd>{project.technologies.join(' · ')}</dd>
+    </dl></aside>
+  </div>
+  <dialog class="media-dialog" aria-label={t.gallery}>
+    <div class="media-toolbar"><strong id="media-title"></strong><button class="iconbtn" type="button" data-close aria-label={t.close} autofocus>×</button></div>
+    <div class="media-stage">
+      <button class="iconbtn" type="button" data-prev aria-label={t.previous}>‹</button>
+      <img class="media-preview" alt="" />
+      <button class="iconbtn" type="button" data-next aria-label={t.next}>›</button>
+    </div>
+    <div class="media-nav"><span aria-live="polite"></span></div>
+  </dialog>
+</section>

@@ -1,0 +1,178 @@
+{
+  "captions": {
+    "Google Play V2 feature graphic": {
+      "fr": "Visuel Google Play V2",
+      "zh": "Google Play V2 宣传横幅"
+    },
+    "Natural-language photo search": {
+      "fr": "Recherche de photos en langage naturel",
+      "zh": "自然语言搜图"
+    },
+    "Hybrid search": {
+      "fr": "Recherche hybride",
+      "zh": "混合搜索"
+    },
+    "Offline OCR": {
+      "fr": "OCR hors ligne",
+      "zh": "离线文字识别"
+    },
+    "On-device model manager": {
+      "fr": "Gestion des modèles sur l’appareil",
+      "zh": "端侧模型管理"
+    },
+    "Desktop discovery page": {
+      "fr": "Découverte sur ordinateur",
+      "zh": "桌面版发现页"
+    },
+    "Software details": {
+      "fr": "Fiche d’un logiciel",
+      "zh": "软件详情"
+    },
+    "Mobile discovery page": {
+      "fr": "Découverte sur mobile",
+      "zh": "移动版发现页"
+    },
+    "v0.2.0 release preview": {
+      "fr": "Visuel de la version 0.2.0",
+      "zh": "v0.2.0 发布预览"
+    },
+    "Image queue": {
+      "fr": "File d’images",
+      "zh": "图片队列"
+    },
+    "Strip cut": {
+      "fr": "Coupe en bandes",
+      "zh": "条切"
+    },
+    "Material and sound settings": {
+      "fr": "Réglages de matière et de son",
+      "zh": "材料与声音设置"
+    },
+    "Compacting shredded paper": {
+      "fr": "Compactage du papier déchiqueté",
+      "zh": "压实碎纸"
+    },
+    "Link parsing entry · v1.18.0": {
+      "fr": "Analyse de liens · v1.18.0",
+      "zh": "链接解析入口 · v1.18.0"
+    },
+    "EasySave icon": {
+      "fr": "Icône EasySave",
+      "zh": "EasySave 图标"
+    },
+    "Immersive reading": {
+      "fr": "Lecture immersive",
+      "zh": "沉浸阅读"
+    },
+    "Section navigation": {
+      "fr": "Navigation entre les sections",
+      "zh": "分段导航"
+    },
+    "In-page focus": {
+      "fr": "Concentration dans la page",
+      "zh": "原位聚焦"
+    },
+    "Reading history and notes": {
+      "fr": "Historique de lecture et notes",
+      "zh": "阅读历史与笔记"
+    },
+    "Media library": {
+      "fr": "Médiathèque",
+      "zh": "资源库"
+    },
+    "Metadata inspector": {
+      "fr": "Inspecteur de métadonnées",
+      "zh": "元数据检查器"
+    },
+    "Image culling": {
+      "fr": "Tri des images",
+      "zh": "图片筛选"
+    },
+    "Series grouping": {
+      "fr": "Regroupement par séries",
+      "zh": "系列分组"
+    },
+    "Official store artwork": {
+      "fr": "Visuel officiel de la boutique",
+      "zh": "官方商店宣传图"
+    },
+    "Example conversation": {
+      "fr": "Conversation d’exemple",
+      "zh": "示例对话"
+    },
+    "Topic anchors": {
+      "fr": "Repères thématiques",
+      "zh": "主题锚点"
+    },
+    "Topic navigation menu": {
+      "fr": "Menu de navigation par sujets",
+      "zh": "主题导航菜单"
+    },
+    "Architecture overview": {
+      "fr": "Vue d’ensemble de l’architecture",
+      "zh": "架构概览"
+    },
+    "CLI keyframe extraction — actual execution": {
+      "fr": "Extraction d’images clés en CLI, exécution réelle",
+      "zh": "CLI 关键帧提取 · 实际运行"
+    },
+    "MyChronicle brand icon": {
+      "fr": "Icône MyChronicle",
+      "zh": "MyChronicle 品牌图标"
+    },
+    "Shredly product demonstration": {
+      "fr": "Démonstration de Shredly",
+      "zh": "Shredly 产品演示"
+    },
+    "ChunkReader promotional artwork": {
+      "fr": "Visuel promotionnel de ChunkReader",
+      "zh": "ChunkReader 官方宣传图"
+    },
+    "OnlineAlbumPlugin promotional artwork": {
+      "fr": "Visuel promotionnel de OnlineAlbumPlugin",
+      "zh": "OnlineAlbumPlugin 官方宣传图"
+    }
+  },
+  "notes": {
+    "unisearch": {
+      "fr": "Les visuels V2 montrent l’application réelle. Certaines photos d’exemple ont été générées par IA.",
+      "zh": "V2 商店素材展示真实应用，部分示例照片由 AI 生成。"
+    },
+    "openpick": {
+      "fr": "Captures du site public en décembre 2026.",
+      "zh": "截图采自 2026 年 12 月的公开网站。"
+    },
+    "shredly": {
+      "fr": "Visuel de la version 0.2.0. Les captures et la vidéo montrent la version 0.1.0.",
+      "zh": "宣传图来自 v0.2.0 发布资料，截图和视频展示 v0.1.0。"
+    },
+    "easysave": {
+      "fr": "Installation neuve de la version Android 1.18.0. L’aperçu des médias et l’historique des téléchargements restent à illustrer.",
+      "zh": "Android 正式版 v1.18.0 的全新安装。媒体预览和下载历史截图尚待补充。"
+    },
+    "chunkreader": {
+      "fr": "Captures de l’extension publiée avec un article de démonstration. La vue de l’historique vient de la boutique.",
+      "zh": "正式扩展使用示例文章拍摄。阅读历史图来自商店页面。"
+    },
+    "topic-navigator": {
+      "fr": "Extension publiée v1.0.3 avec une conversation fictive.",
+      "zh": "正式扩展 v1.0.3，使用虚构对话拍摄。"
+    },
+    "local-media-ai": {
+      "fr": "Schéma basé sur la version de travail 0.2.0. L’extraction a été exécutée avec la CLI existante. Les autres modules sont représentés à titre descriptif.",
+      "zh": "架构图基于 0.2.0 工作树。关键帧提取由现有 CLI 实际运行，其他模块仅作架构说明。"
+    },
+    "mychronicle": {
+      "fr": "Les captures du produit restent à compléter.",
+      "zh": "产品截图尚待补充。"
+    },
+    "video-clip-manager": {
+      "fr": "Les captures du produit restent à compléter.",
+      "zh": "产品截图尚待补充。"
+    },
+    "file-organizer": {
+      "fr": "Les captures du produit restent à compléter.",
+      "zh": "产品截图尚待补充。"
+    }
+  }
+}

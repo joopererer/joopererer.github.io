@@ -1,0 +1,109 @@
+{
+  "unisearch": {
+    "summary": "Search your photos using natural language, entirely on the device.",
+    "overview": "A mobile photo search application published on Google Play. It combines local semantic indexing with image similarity search, enabling people to rediscover their personal photo collections without depending on a cloud service.",
+    "features": [
+      "On-device semantic photo search",
+      "Find similar photos",
+      "Manage and download local AI models",
+      "OCR and web search tools"
+    ]
+  },
+  "openpick": {
+    "summary": "Discover open-source software and the right installation package.",
+    "overview": "A web MVP for discovering open-source applications using structured AI metadata, hybrid search and GitHub release information. It offers both a responsive card feed and a store-style view.",
+    "features": [
+      "Hybrid keyword and vector search",
+      "OS-aware release asset links",
+      "GitHub release synchronization workflow",
+      "Multilingual and theme-aware interface"
+    ]
+  },
+  "shredly": {
+    "summary": "An interactive, tactile screenshot-shredding simulation.",
+    "overview": "A desktop simulation that turns dropped screenshots into a satisfying shredding experience, with physics, sound and multiple cut modes. The released Windows application simulates shredding rather than deleting the original files.",
+    "features": [
+      "Strip, cross and micro cut modes",
+      "Image queue and realistic paper physics",
+      "Materials and audio feedback",
+      "Compaction and undo"
+    ]
+  },
+  "video-clip-manager": {
+    "summary": "Organize, preview and manage clips from local video collections.",
+    "overview": "A desktop media utility for organizing videos and extracted clips. The workspace includes a clip library, preview and editing, playlists, and local semantic indexing.",
+    "features": [
+      "Clip library and tagging",
+      "Video preview and IN/OUT editing",
+      "Playlist playback and queue",
+      "Local AI-assisted indexing"
+    ]
+  },
+  "file-organizer": {
+    "summary": "Semantic search for your local files.",
+    "overview": "A local file management tool combining a Flutter desktop interface with Rust integration, embeddings and OCR. It is designed to help people find and organize files without a cloud search dependency.",
+    "features": [
+      "Local semantic search",
+      "Rust integration via FFI",
+      "OCR and metadata indexing",
+      "Desktop file management"
+    ]
+  },
+  "mychronicle": {
+    "summary": "Record and connect your personal knowledge, projects, and memories.",
+    "overview": "A personal knowledge and activity journal with chronological records, entities, tags and metadata extraction. The project explores connections between events and media over time.",
+    "features": [
+      "Chronological records and notes",
+      "Entity and tag relationships",
+      "Metadata search and extraction",
+      "Personal knowledge organization"
+    ]
+  },
+  "easysave": {
+    "summary": "Save media with provenance metadata and updateable parsers.",
+    "overview": "A multimedia capture and download tool supporting multiple platforms. It preserves source information in XMP metadata and uses signed, dynamically updated parser packages.",
+    "features": [
+      "Image and video downloads",
+      "Embedded XMP provenance",
+      "Signed parser updates",
+      "Media management"
+    ]
+  },
+  "chunkreader": {
+    "summary": "Focus on long-form articles and PDFs with adaptive reading chunks.",
+    "overview": "A Chrome extension for reading long content in manageable chunks. It supports multiple language unit counts, PDF reading and adaptive chunking strategies.",
+    "features": [
+      "Long article and PDF reading",
+      "Multilingual unit counting",
+      "Two-column PDF parsing",
+      "Adaptive chunking strategies"
+    ]
+  },
+  "topic-navigator": {
+    "summary": "Navigate long AI conversations with an outline and keyword search.",
+    "overview": "A browser extension for navigating long AI conversations in ChatGPT, Gemini and Claude with a sidebar timeline, outline and search.",
+    "features": [
+      "Conversation sidebar",
+      "Timeline and outline",
+      "Keyword search"
+    ]
+  },
+  "online-album-plugin": {
+    "summary": "Browse and manage online photo albums more efficiently.",
+    "overview": "A Chrome extension for streamlined online photo-album browsing and batch management.",
+    "features": [
+      "Photo album browsing",
+      "Batch management",
+      "Browser-side workflow"
+    ]
+  },
+  "local-media-ai": {
+    "summary": "Native components for local media intelligence.",
+    "overview": "An open-source effort to build reusable local media AI components for semantic indexing, search and on-device inference integration.",
+    "features": [
+      "Local media embeddings",
+      "Semantic indexing and search",
+      "Native integration components"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+---
+import FoundationPage from '../../components/FoundationPage.astro';
+import { projectPaths } from '../../i18n/static-paths.ts';
+export const getStaticPaths = projectPaths;
+const { slug } = Astro.params;
+if (!slug) throw new Error('Missing static project slug');
+---
+<FoundationPage locale="en" page={{ kind: 'project', slug }} />

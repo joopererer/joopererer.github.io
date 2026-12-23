@@ -24,10 +24,11 @@ const careers = [
       <a class="btn plain" href="https://github.com/joopererer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </div>
-  <aside class="profile">
-    <div class="profile-top"><span class="years">{t.years}</span><span class="profile-label">{t.experienceLabel}</span></div>
+  <aside class="profile" aria-labelledby="technical-focus">
+    <h2 class="profile-title" id="technical-focus">{t.technicalFocus}</h2>
     <ul><li>{locale === 'zh' ? '移动端' : 'Mobile'} <strong>Flutter · Android</strong></li>
       <li>{t.systems} <strong>Rust · C/C++</strong></li><li>Web <strong>Next.js · TypeScript</strong></li></ul>
+    <p class="profile-experience">{t.experienceSummary}</p>
   </aside>
 </section>
 <section class="section">

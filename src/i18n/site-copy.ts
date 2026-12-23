@@ -46,15 +46,15 @@ const copy = {
     "Voir le CV",
     "查看简历"
   ],
-  "years": [
-    "6+ years",
-    "Plus de 6 ans",
-    "6 年以上"
+  "technicalFocus": [
+    "Technical focus",
+    "Domaines techniques",
+    "技术方向"
   ],
-  "experienceLabel": [
-    "Software development experience",
-    "D’expérience en développement logiciel",
-    "软件开发经验"
+  "experienceSummary": [
+    "6+ years in software development",
+    "Plus de 6 ans d’expérience en développement logiciel",
+    "6 年以上软件开发经验"
   ],
   "selected": [
     "Selected projects",

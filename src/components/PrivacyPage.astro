@@ -1,0 +1,29 @@
+---
+import { privacyCopy } from '../i18n/privacy-copy.ts';
+import type { Locale } from '../i18n/routes.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = privacyCopy[locale];
+---
+
+<section class="page-head"><h1>{copy.title}</h1><p>{copy.intro}</p></section>
+<div class="privacy-copy">
+  {copy.sections.map(section => <section>
+    <h2>{section.title}</h2>
+    <p>{section.text}</p>
+  </section>)}
+  <ul>
+    <li>{copy.contact} <a href="mailto:joopererer@gmail.com">joopererer@gmail.com</a></li>
+    <li><a href="https://umami.is/privacy">{copy.provider}</a></li>
+    <li><a href="https://www.cnil.fr/fr/adresser-une-plainte">{copy.regulator}</a></li>
+  </ul>
+</div>
+
+<style>
+  .privacy-copy { max-width: 70ch; }
+  .privacy-copy section + section { margin-top: 1.5rem; }
+  .privacy-copy h2 { margin-bottom: .35rem; }
+  .privacy-copy ul { margin-top: 1.5rem; padding-inline-start: 1.25rem; }
+  .privacy-copy a { text-decoration: underline; }
+</style>

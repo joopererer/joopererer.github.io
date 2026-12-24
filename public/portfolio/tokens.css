@@ -148,7 +148,7 @@ p{color:var(--muted)}
 .r-grid .language p{font-size:13px;margin-bottom:6px}
 .footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:13px;color:var(--muted)}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.footer-links{display:flex;gap:21px}
+.footer-links{display:flex;align-items:flex-start;flex-wrap:wrap;max-width:100%;gap:21px}
 .footer a:hover,.link-arrow:hover,.plain:hover{text-decoration:underline}
 .skip{position:absolute;left:8px;top:-100px;background:var(--paper);padding:12px;z-index:30}
 .skip:focus{top:8px}

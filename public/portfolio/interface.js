@@ -80,6 +80,7 @@ function setupGallery(section) {
       trigger.focus({ preventScroll: true });
       show(slides.findIndex(slide => slide.href === link.href));
       dialog.showModal();
+      if (event.isTrusted) dialog.dispatchEvent(new CustomEvent('portfolio:gallery-open', { bubbles: true }));
     });
   }
   previous.addEventListener('click', () => show(index - 1));
@@ -138,10 +139,18 @@ if (printButton) {
 }
 const track = document.querySelector('#track');
 if (track) {
-  const download = document.querySelector('#download');
-  const updateDownload = () => { download.href = track.value; };
-  updateDownload();
-  track.inert = download.inert = false;
-  track.addEventListener('change', updateDownload);
-  window.addEventListener('pageshow', updateDownload);
+  const links = document.querySelectorAll('[data-cv-event]');
+  const updateLinks = () => {
+    const option = track.selectedOptions[0];
+    for (const link of links) {
+      link.href = option.value;
+      link.dataset.cvId = option.dataset.cvId;
+      link.dataset.cvRevision = option.dataset.cvRevision;
+      link.inert = false;
+    }
+  };
+  updateLinks();
+  track.inert = false;
+  track.addEventListener('change', updateLinks);
+  window.addEventListener('pageshow', updateLinks);
 }

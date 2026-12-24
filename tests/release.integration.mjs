@@ -67,7 +67,7 @@ test('development and production keep distinct index modes, synchronized metadat
     const sitemap = await sitemapResponse.text();
     assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, href]) => href),
       sitePages.map(({ path }) => siteOrigin + path));
-    assert.equal([...sitemap.matchAll(/<xhtml:link /g)].length, 42 * 4);
+    assert.equal([...sitemap.matchAll(/<xhtml:link /g)].length, sitePages.length * 4);
     const robots = await (await get('/robots.txt')).text();
     assert.equal(robots.includes(siteOrigin + '/sitemap.xml'), production);
     assert.equal((await get('/nonexistent/')).status, 404);

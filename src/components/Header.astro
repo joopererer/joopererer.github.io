@@ -16,7 +16,7 @@ const theme = translate(locale).theme;
     {nav.map(kind => <a class="navlink" href={routeFor(locale, { kind })} aria-current={active === kind ? 'page' : undefined}>{text[kind]}</a>)}
   </nav>
   <div class="tools">
-    <a class="social" href="https://github.com/joopererer" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a class="social" href="https://github.com/joopererer" target="_blank" rel="noopener noreferrer" data-contact="github">GitHub ↗</a>
     <LanguageSwitcher {locale} {page} />
     <button type="button" class="iconbtn" id="theme" aria-label={theme} title={theme} aria-pressed="false" data-js-control inert>☾</button>
   </div>

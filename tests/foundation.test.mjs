@@ -58,7 +58,12 @@ test('translated route targets preserve project identity and isolate production 
   assert.equal(routeFor('fr', { kind: 'project', slug: 'unisearch' }), '/fr/projects/unisearch/');
   assert.equal(routeFor('zh', { kind: 'project', slug: 'unisearch' }), '/zh/projects/unisearch/');
   assert.equal(routeFor('en', { kind: 'project', slug: 'easysave' }), '/projects/easysave/');
-  assert.equal(new Set(sitePages.map(({ path }) => path)).size, 42);
+  assert.equal(new Set(sitePages.map(({ path }) => path)).size, 45);
+  for (const locale of ['en', 'fr', 'zh']) {
+    const path = routeFor(locale, { kind: 'privacy' });
+    assert.ok(sitePages.some(page => page.locale === locale && page.path === path));
+    assert.equal(isProtectedPath(path), false);
+  }
   for (const { path } of sitePages) {
     assert.equal(isProtectedPath(path), false, path);
     assert.equal(path.startsWith('/en/'), false, path);

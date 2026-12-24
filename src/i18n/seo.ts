@@ -3,6 +3,7 @@ import { projectBySlug } from '../content/projects.ts';
 import assets from '../content/public-assets.json' with { type: 'json' };
 import { messages } from './messages.ts';
 import { translate } from './site-copy.ts';
+import { privacyCopy } from './privacy-copy.ts';
 
 export const siteOrigin = 'https://joopererer.com';
 const socialLocales = { en: 'en_US', fr: 'fr_FR', zh: 'zh_CN' } as const;
@@ -22,9 +23,11 @@ export function pageMetadata(locale: Locale, page: Page) {
   const title = project
     ? project.name + ' · ' + messages[locale].projects
     : page.kind === 'home' ? ui.lead.replace(/。$/, '').replace(/\.$/, '')
+    : page.kind === 'privacy' ? privacyCopy[locale].title
     : messages[locale][page.kind as 'projects' | 'resume'];
   const description = project ? project.copy[locale].summary
-    : page.kind === 'home' ? ui.intro : page.kind === 'projects' ? ui.catalogDesc : ui.resumeDesc;
+    : page.kind === 'home' ? ui.intro : page.kind === 'projects' ? ui.catalogDesc
+    : page.kind === 'privacy' ? privacyCopy[locale].intro : ui.resumeDesc;
   const projectImage = project?.media.cover ?? project?.visual.phone ?? project?.media.icon;
   const image = projectImage
     ? { ...projectImage, alt: projectImage.alt[locale] }

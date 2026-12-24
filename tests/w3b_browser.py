@@ -13,7 +13,7 @@ FACTS = json.loads((ROOT / "src/content/project-facts.json").read_text(encoding=
 PDFS = json.loads((ROOT / "src/content/public-assets.json").read_text(encoding="utf-8"))["pdfs"]
 SLUGS = [p["slug"] for p in FACTS]
 FEATURED = ["unisearch", "openpick", "shredly", "easysave", "chunkreader", "online-album-plugin"]
-PAGES = ["", "projects/", "resume/"] + ["projects/" + slug + "/" for slug in SLUGS]
+PAGES = ["", "projects/", "resume/", "privacy/"] + ["projects/" + slug + "/" for slug in SLUGS]
 
 
 def check_matrix(browser, base):
@@ -52,7 +52,7 @@ def check_matrix(browser, base):
                         page.screenshot(path=OUT / f"{label}-{locale}-{theme}-{width}.png", full_page=True)
             assert not errors, errors
             context.close()
-            print(f"{width}×{height} {theme}: 42 routes, language, viewport, decoded images, console passed", flush=True)
+            print(f"{width}×{height} {theme}: {len(PAGES) * 3} routes, language, viewport, decoded images, console passed", flush=True)
 
 
 def language_link(page, locale):
@@ -105,9 +105,10 @@ def check_languages(browser, base):
             expect(page).to_have_url(base + locale + "/" + suffix)
             expect(page.locator("h1")).to_be_visible()
     page.goto(base + "fr/resume/")
-    expect(page.locator("noscript a")).to_have_count(3)
+    expect(page.locator("noscript a[download]")).to_have_count(3)
+    expect(page.locator("noscript a[target=_blank]")).to_have_count(3)
     context.close()
-    print("Language detection, manual selection, URL precedence, history, blocked storage and 42 no-JS routes passed.", flush=True)
+    print(f"Language detection, preferences, history, blocked storage and {len(PAGES) * 3} no-JS routes passed.", flush=True)
 
 
 def check_controls(browser, base):

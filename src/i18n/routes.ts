@@ -5,7 +5,7 @@ export const prefixedLocales = ['fr', 'zh'] as const;
 export const htmlLanguage = { en: 'en', fr: 'fr', zh: 'zh-CN' } as const;
 
 export type Page =
-  | { kind: 'home' | 'projects' | 'resume' }
+  | { kind: 'home' | 'projects' | 'resume' | 'privacy' }
   | { kind: 'project'; slug: string };
 
 export const validSlug = (slug: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
@@ -20,6 +20,7 @@ export function routeFor(locale: Locale, page: Page): string {
     case 'home': return prefix + '/';
     case 'projects': return prefix + '/projects/';
     case 'resume': return prefix + '/resume/';
+    case 'privacy': return prefix + '/privacy/';
     case 'project':
       if (!validSlug(page.slug)) throw new Error('Invalid project slug: ' + page.slug);
       return prefix + '/projects/' + page.slug + '/';

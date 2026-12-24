@@ -8,7 +8,7 @@ export const localizedProjectPaths = () => localizedPaths().flatMap(({ params, p
 );
 
 const pages: Page[] = [
-  { kind: 'home' }, { kind: 'projects' }, { kind: 'resume' },
+  { kind: 'home' }, { kind: 'projects' }, { kind: 'resume' }, { kind: 'privacy' },
   ...projects.map(project => ({ kind: 'project' as const, slug: project.slug })),
 ];
 export const sitePages = locales.flatMap(locale => pages.map(page => ({

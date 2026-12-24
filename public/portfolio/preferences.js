@@ -34,6 +34,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('#theme');
+    if (!toggle) return;
     const syncToggle = () => {
       const dark = root.dataset.theme === 'dark';
       toggle.textContent = dark ? '☀' : '☾';

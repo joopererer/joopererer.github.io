@@ -4,6 +4,7 @@ import HomePage from './HomePage.astro';
 import CatalogPage from './CatalogPage.astro';
 import ProjectDetail from './ProjectDetail.astro';
 import ResumePage from './ResumePage.astro';
+import PrivacyPage from './PrivacyPage.astro';
 import { messages } from '../i18n/messages.ts';
 import { type Locale, type Page } from '../i18n/routes.ts';
 import { projectBySlug } from '../content/projects.ts';
@@ -18,4 +19,5 @@ const title = page.kind === 'project' ? project!.name : messages[locale][page.ki
   {page.kind === 'projects' && <CatalogPage {locale} />}
   {project && <ProjectDetail {project} {locale} />}
   {page.kind === 'resume' && <ResumePage {locale} />}
+  {page.kind === 'privacy' && <PrivacyPage {locale} />}
 </BaseLayout>

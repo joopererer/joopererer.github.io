@@ -8,12 +8,15 @@ import type { Locale } from '../i18n/routes.ts';
 const { locale } = Astro.props as { locale: Locale };
 const t = translate(locale);
 const resume = resumes[locale];
+const pdf = (id: string, asset: { path: string; sha256: string }) =>
+  ({ id, path: asset.path, revision: asset.sha256.slice(0, 16) });
 const tracks = [
-  { path: assets.pdfs.mobile.path, title: 'Mobile · Flutter / Android' },
-  { path: assets.pdfs.systems.path, title: 'Systèmes · Rust / C++' },
-  { path: assets.pdfs.web.path, title: 'Web · Next.js / TypeScript' },
+  { ...pdf('mobile', assets.pdfs.mobile), title: 'Mobile · Flutter / Android' },
+  { ...pdf('systems', assets.pdfs.systems), title: 'Systèmes · Rust / C++' },
+  { ...pdf('web', assets.pdfs.web), title: 'Web · Next.js / TypeScript' },
 ];
-const path = locale === 'fr' ? tracks[0].path : assets.pdfs[locale].path;
+const selected = locale === 'fr' ? tracks[0] : pdf(`general-${locale}`, assets.pdfs[locale]);
+const preview = { en: 'Preview PDF', fr: 'Prévisualiser le PDF', zh: '预览 PDF' }[locale];
 ---
 <section class="page-head"><h1>{messages[locale].resume}</h1><p>{t.resumeDesc}</p></section>
 <div class="resume-controls">
@@ -25,11 +28,19 @@ const path = locale === 'fr' ? tracks[0].path : assets.pdfs[locale].path;
   <div class="download-options">
     {locale === 'fr' && <>
       <select id="track" class="selector" aria-label={t.version} data-js-control inert>
-        {tracks.map(track => <option value={track.path}>{track.title}</option>)}
+        {tracks.map(track => <option value={track.path} data-cv-id={track.id} data-cv-revision={track.revision}>{track.title}</option>)}
       </select>
-      <noscript>{tracks.map(track => <a class="btn" href={track.path} download>{track.title} ↓</a>)}</noscript>
+      <noscript>{tracks.map(track => <>
+        <a class="btn" href={track.path} target="_blank" rel="noopener noreferrer">{track.title} · {preview} ↗</a>
+        <a class="btn" href={track.path} download>{track.title} · {t.download} ↓</a>
+      </>)}</noscript>
     </>}
-    <a class="btn primary" id="download" href={path} download data-js-control={locale === 'fr' || undefined} inert={locale === 'fr'}>{t.download} ↓</a>
+    <a class="btn" id="preview-pdf" href={selected.path} target="_blank" rel="noopener noreferrer"
+      data-cv-event="cv_preview" data-cv-id={selected.id} data-cv-revision={selected.revision}
+      data-js-control={locale === 'fr' || undefined} inert={locale === 'fr'}>{preview} ↗</a>
+    <a class="btn primary" id="download" href={selected.path} download
+      data-cv-event="cv_download" data-cv-id={selected.id} data-cv-revision={selected.revision}
+      data-js-control={locale === 'fr' || undefined} inert={locale === 'fr'}>{t.download} ↓</a>
   </div>
 </section>
 <article class="resume-card">

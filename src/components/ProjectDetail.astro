@@ -12,6 +12,13 @@ const copy = project.copy[locale];
 const status = statusLabels[project.status][locale];
 const category = categoryLabels[project.category][locale];
 const coverPreview = cover ?? project.visual.phone;
+const links = project.links.map(link => {
+  const host = new URL(link.url).hostname;
+  const platform = host === 'play.google.com' ? 'android' : host === 'chromewebstore.google.com' ? 'chrome' : undefined;
+  const event = platform ? 'project_store_click' : host === 'github.com' ? 'project_github_click'
+    : ['Live website', 'Overview'].includes(link.labelKey) ? 'project_website_click' : undefined;
+  return { ...link, event, platform };
+});
 const sources = [...new Map([cover, ...gallery, video, project.media.icon, project.visual.phone]
   .filter(asset => asset !== undefined).map(asset => [asset.source, asset])).values()];
 ---
@@ -22,7 +29,8 @@ const sources = [...new Map([cover, ...gallery, video, project.media.icon, proje
       <span class="status" data-status={project.status}>{status}</span>
       <h1 class="project-title">{project.name}</h1><p>{copy.summary}</p>
       <div class="stack">{project.technologies.map(tech => <span class="tag">{tech}</span>)}</div>
-      <div class="actions">{project.links.map(({ url, labelKey }, i) => <a class:list={['btn', { primary: i === 0 }]} href={url} target="_blank" rel="noopener noreferrer">{linkLabels[labelKey][locale]} ↗</a>)}</div>
+      <div class="actions">{links.map(({ url, labelKey, event, platform }, i) => <a class:list={['btn', { primary: i === 0 }]}
+        href={url} target="_blank" rel="noopener noreferrer" data-project-event={event} data-platform={platform}>{linkLabels[labelKey][locale]} ↗</a>)}</div>
     </div>
     {coverPreview ? <a class="cover-button" href={coverPreview.path} data-slide data-caption={coverPreview.title[locale]} aria-label={coverPreview.title[locale]}>
       <ProjectCover {project} {locale} detail />

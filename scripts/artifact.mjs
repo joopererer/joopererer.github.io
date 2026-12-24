@@ -13,7 +13,7 @@ export const pageFiles = [...sitePages.map(({ path }) => path.slice(1) + 'index.
 const approvedEntries = [...Object.values(publicAssets.images), ...Object.values(publicAssets.pdfs)];
 export const approvedFiles = approvedEntries.map(entry => entry.path.slice(1));
 const staticFiles = [
-  'portfolio/preferences.js', 'portfolio/interface.js',
+  'portfolio/preferences.js', 'portfolio/interface.js', 'portfolio/analytics.js',
   'portfolio/tokens.css', 'portfolio/portfolio.css',
 ];
 export const publicFiles = [...approvedFiles, ...staticFiles];

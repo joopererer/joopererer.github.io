@@ -1,0 +1,54 @@
+---
+import { routeFor, type Locale, type Page } from '../i18n/routes.ts';
+import { messages } from '../i18n/messages.ts';
+
+interface Props { locale: Locale; page: Page; canonical: string; enabled: boolean }
+const { locale, page, canonical, enabled } = Astro.props;
+const copy = {
+  en: {
+    description: 'Optional analytics via Umami Cloud measures page visits and interactions such as PDF clicks. It uses the page path, referring site, browser language, device and approximate location. Your choice is saved on this browser for six months and you can change it here at any time.',
+    disabled: 'Analytics is currently off. You can still withdraw a previous choice.',
+    allow: 'Allow analytics',
+    deny: 'Refuse or withdraw',
+    on: 'Analytics allowed.',
+    off: 'Analytics off.',
+  },
+  fr: {
+    description: 'La mesure facultative via Umami Cloud compte les visites et les interactions comme les clics sur les PDF. Elle utilise le chemin de la page, le site référent, la langue du navigateur, l’appareil et la localisation approximative. Votre choix est conservé six mois dans ce navigateur et vous pouvez le modifier ici à tout moment.',
+    disabled: 'La mesure est actuellement désactivée. Vous pouvez toujours retirer un accord antérieur.',
+    allow: 'Autoriser la mesure',
+    deny: 'Refuser ou retirer l’accord',
+    on: 'Mesure d’audience autorisée.',
+    off: 'Mesure d’audience désactivée.',
+  },
+  zh: {
+    description: '可选的 Umami Cloud 统计记录页面访问和 PDF 点击等互动，使用页面路径、来源网站、浏览器语言、设备和大致地区。你的选择在此浏览器保留六个月，可随时在这里更改。',
+    disabled: '统计目前已关闭。你仍可撤回此前的同意。',
+    allow: '同意统计',
+    deny: '拒绝或撤回',
+    on: '已同意统计。',
+    off: '统计已关闭。',
+  },
+}[locale];
+---
+
+<details id="analytics-preferences" class="analytics-settings" data-analytics-page={canonical} data-locale={locale}
+  data-analytics-enabled={String(enabled)} data-page-kind={page.kind}
+  data-project-id={page.kind === 'project' ? page.slug : undefined} data-on={copy.on} data-off={copy.off} hidden data-js-control>
+  <summary>{messages[locale].analyticsPreferences}</summary>
+  <p>{enabled ? copy.description : copy.disabled}</p>
+  {page.kind !== 'privacy' && <p><a href={routeFor(locale, { kind: 'privacy' })}>{messages[locale].privacy}</a></p>}
+  <div class="analytics-actions">
+    {enabled && <button class="btn" type="button" data-analytics-choice="allow">{copy.allow}</button>}
+    <button class="btn" type="button" data-analytics-choice="deny">{copy.deny}</button>
+  </div>
+  <p data-analytics-status role="status">{copy.off}</p>
+</details>
+<script is:inline type="module" src="/portfolio/analytics.js"></script>
+
+<style is:inline>
+  .analytics-settings { max-width: 34ch; }
+  .analytics-settings summary { cursor: pointer; }
+  .analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  @media print { .analytics-settings { display: none; } }
+</style>

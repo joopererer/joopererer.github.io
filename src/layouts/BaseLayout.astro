@@ -1,0 +1,64 @@
+---
+import Header from '../components/Header.astro';
+import Analytics from '../components/Analytics.astro';
+import { translate } from '../i18n/site-copy.ts';
+import { htmlLanguage, routeFor, type Locale, type Page } from '../i18n/routes.ts';
+import { messages } from '../i18n/messages.ts';
+import { pageMetadata, siteOrigin } from '../i18n/seo.ts';
+interface Props { locale: Locale; page: Page; title: string; allowRedirect?: boolean }
+const { locale, page, title, allowRedirect = true } = Astro.props;
+const t = translate(locale);
+const production = import.meta.env.PROD && import.meta.env.PORTFOLIO_PRODUCTION === 'true';
+const metadata = allowRedirect ? pageMetadata(locale, page) : undefined;
+const analytics = production && import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true';
+const privacyPath = routeFor(locale, { kind: 'privacy' });
+---
+<!doctype html>
+<html lang={htmlLanguage[locale]} data-entry={allowRedirect && locale === 'en' && page.kind === 'home' ? 'true' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!production && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="data:," />
+    <noscript><style is:inline>[data-js-control]{display:none!important}</style></noscript>
+    <title>{metadata?.title ?? title + ' | Jiawei LI'}</title>
+    {metadata && <>
+      <meta name="description" content={metadata.description} />
+      <link rel="canonical" href={metadata.canonical} />
+      {metadata.alternates.map(({ lang, href }) => <link rel="alternate" hreflang={lang} {href} />)}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Joopererer" />
+      <meta property="og:title" content={metadata.title} />
+      <meta property="og:description" content={metadata.description} />
+      <meta property="og:url" content={metadata.canonical} />
+      <meta property="og:locale" content={metadata.socialLocale} />
+      {metadata.socialAlternates.map(option => <meta property="og:locale:alternate" content={option} />)}
+      <meta property="og:image" content={siteOrigin + metadata.image.path} />
+      <meta property="og:image:alt" content={metadata.image.alt} />
+      <meta property="og:image:width" content={String(metadata.image.width)} />
+      <meta property="og:image:height" content={String(metadata.image.height)} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
+    <link rel="stylesheet" href="/portfolio/tokens.css" />
+    <link rel="stylesheet" href="/portfolio/portfolio.css" />
+    <script is:inline src="/portfolio/preferences.js"></script>
+    <script is:inline src="/portfolio/interface.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header {locale} {page} />
+    <main id="main" class="main shell" tabindex="-1"><slot /></main>
+    <footer class="footer"><div class="shell footer-inner">
+      <span>© 2026 Jiawei LI</span>
+      <div class="footer-links">
+        <a href="https://github.com/joopererer" target="_blank" rel="noopener noreferrer" data-contact="github">GitHub</a>
+        <a href="https://linkedin.com/in/jiawei-li-dev" target="_blank" rel="noopener noreferrer" data-contact="linkedin">LinkedIn</a>
+        <a href="mailto:joopererer@gmail.com" data-contact="email">{t.email}</a>
+        <a href={privacyPath} data-privacy-link>{messages[locale].privacy}</a>
+        {metadata && (analytics || page.kind === 'privacy')
+          ? <Analytics {locale} {page} enabled={analytics} canonical={metadata.canonical} />
+          : <a href={privacyPath + '#analytics-preferences'}>{messages[locale].analyticsPreferences}</a>}
+      </div>
+    </div></footer>
+  </body>
+</html>

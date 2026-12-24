@@ -1,0 +1,7 @@
+---
+import FoundationPage from '../../../components/FoundationPage.astro';
+import { localizedPaths } from '../../../i18n/static-paths.ts';
+export const getStaticPaths = localizedPaths;
+const { locale } = Astro.props;
+---
+<FoundationPage {locale} page={{ kind: 'privacy' }} />

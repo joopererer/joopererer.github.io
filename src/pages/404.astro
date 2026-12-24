@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { messages } from '../i18n/messages.ts';
+---
+<BaseLayout locale="en" page={{ kind: 'home' }} title={messages.en.missing} allowRedirect={false}>
+  <section class="page-head"><h1>{messages.en.missing}</h1>
+    <p>The requested page could not be found.</p>
+    <div class="actions"><a class="btn primary" href="/">{messages.en.goHome}</a><a class="btn" href="/projects/">{messages.en.projects}</a></div>
+  </section>
+</BaseLayout>

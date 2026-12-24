@@ -1,0 +1,41 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { featured } from '../content/projects.ts';
+import { routeFor, type Locale } from '../i18n/routes.ts';
+import { translate } from '../i18n/site-copy.ts';
+const { locale } = Astro.props as { locale: Locale };
+const t = translate(locale);
+const projects = routeFor(locale, { kind: 'projects' });
+const resume = routeFor(locale, { kind: 'resume' });
+const careers = [
+  { dates: { en: 'MAR – SEP 2026', fr: 'MARS – SEPT. 2026', zh: '2026.03 – 2026.09' }, company: 'Resolve Stroke', summary: t.medical + ' · Flutter & C++' },
+  { dates: { en: 'MAR – SEP 2025', fr: 'MARS – SEPT. 2025', zh: '2025.03 – 2025.09' }, company: 'Ampere / Renault Group', summary: t.automotive + ' · Rust' },
+  { dates: { en: 'MAY – AUG 2024', fr: 'MAI – AOÛT 2024', zh: '2024.05 – 2024.08' }, company: 'SFR', summary: 'Android · Kotlin & Jetpack Compose' },
+];
+---
+<section class="hero">
+  <div>
+    <div class="location"><span class="dot"></span>{t.location}</div>
+    <h1>{t.greeting}</h1>
+    <p class="lead">{t.lead}</p><p class="intro">{t.intro}</p>
+    <div class="actions">
+      <a class="btn primary" href={projects}>{t.explore} →</a>
+      <a class="btn" href={resume}>{t.viewResume}</a>
+      <a class="btn plain" href="https://github.com/joopererer" target="_blank" rel="noopener noreferrer" data-contact="github">GitHub ↗</a>
+    </div>
+  </div>
+  <aside class="profile" aria-labelledby="technical-focus">
+    <h2 class="profile-title" id="technical-focus">{t.technicalFocus}</h2>
+    <ul><li>{locale === 'zh' ? '移动端' : 'Mobile'} <strong>Flutter · Android</strong></li>
+      <li>{t.systems} <strong>Rust · C/C++</strong></li><li>Web <strong>Next.js · TypeScript</strong></li></ul>
+    <p class="profile-experience">{t.experienceSummary}</p>
+  </aside>
+</section>
+<section class="section">
+  <div class="section-header"><div><h2>{t.selected}</h2><p>{t.selectedDesc}</p></div><a class="link-arrow" href={projects}>{t.allProjects} →</a></div>
+  <div class="grid">{featured.map((project, index) => <ProjectCard {project} {locale} priority={index === 0} />)}</div>
+</section>
+<section class="section">
+  <div class="section-header"><div><h2>{t.career}</h2><p>{t.careerDesc}</p></div><a class="link-arrow" href={resume}>{t.fullResume} →</a></div>
+  <div class="career">{careers.map(item => <article class="career-item"><span class="year">{item.dates[locale]}</span><h3>{item.company}</h3><p>{item.summary}</p></article>)}</div>
+</section>

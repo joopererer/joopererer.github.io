@@ -1,0 +1,16 @@
+node_modules/
+.astro/
+dist/
+.w3a-build-*
+.env
+.env.*
+*.log
+
+dist-production/
+.release-candidate/
+__pycache__/
+/Joopererer_Portfolio_Demo_V1.*.html
+/promo-small-440x280-*.png
+/docs/portfolio/assets-staging/
+/docs/portfolio/Portfolio_W2B_Assets.zip
+/docs/portfolio/ASSET_REVIEW.html

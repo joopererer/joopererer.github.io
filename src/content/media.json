@@ -1,0 +1,218 @@
+{
+  "unisearch": {
+    "cover": {
+      "key": "unisearch/originals/feature-graphic.png",
+      "caption": "Google Play V2 feature graphic"
+    },
+    "shots": [
+      {
+        "key": "unisearch/screenshots/02-ai-search.png",
+        "caption": "Natural-language photo search"
+      },
+      {
+        "key": "unisearch/screenshots/03-hybrid-search.png",
+        "caption": "Hybrid search"
+      },
+      {
+        "key": "unisearch/screenshots/06-offline-ocr.png",
+        "caption": "Offline OCR"
+      },
+      {
+        "key": "unisearch/screenshots/07-on-device-ai.png",
+        "caption": "On-device model manager"
+      }
+    ],
+    "style": "banner",
+    "bg": "#faf4f5",
+    "gallery": "portrait",
+    "note": "V2 store assets show the real app. Some example photos in the interface are AI-generated."
+  },
+  "openpick": {
+    "cover": {
+      "key": "openpick/originals/01-discover-desktop.png",
+      "caption": "Desktop discovery page"
+    },
+    "shots": [
+      {
+        "key": "openpick/screenshots/power-toys-detail.png",
+        "caption": "Software details"
+      },
+      {
+        "key": "openpick/screenshots/04-discover-mobile.png",
+        "caption": "Mobile discovery page"
+      }
+    ],
+    "style": "window",
+    "bg": "#edf0f4",
+    "gallery": "mixed",
+    "note": "Screenshots show the public website in December 2026."
+  },
+  "shredly": {
+    "cover": {
+      "key": "shredly/originals/social-preview.png",
+      "caption": "v0.2.0 release preview"
+    },
+    "shots": [
+      {
+        "key": "shredly/screenshots/screenshot-stack.png",
+        "caption": "Image queue"
+      },
+      {
+        "key": "shredly/screenshots/screenshot-strip.png",
+        "caption": "Strip cut"
+      },
+      {
+        "key": "shredly/screenshots/screenshot-materials.png",
+        "caption": "Material and sound settings"
+      },
+      {
+        "key": "shredly/screenshots/screenshot-shake-compact.png",
+        "caption": "Compacting shredded paper"
+      }
+    ],
+    "style": "banner",
+    "bg": "#f1ebdc",
+    "gallery": "portrait",
+    "note": "Release artwork from v0.2.0; interface screenshots and video show v0.1.0.",
+    "video": {
+      "key": "shredly/media/demo-silent.mp4",
+      "caption": "Shredly product demonstration"
+    }
+  },
+  "easysave": {
+    "cover": null,
+    "shots": [
+      {
+        "key": "easysave/screenshots/easysave-home.png",
+        "caption": "Link parsing entry · v1.18.0"
+      }
+    ],
+    "icon": {
+      "key": "easysave/icons/easysave-icon-circle-512.png",
+      "caption": "EasySave icon"
+    },
+    "phone": {
+      "key": "easysave/screenshots/easysave-home.png",
+      "caption": "Link parsing entry · v1.18.0"
+    },
+    "style": "phone",
+    "bg": "#fff1e9",
+    "gallery": "portrait",
+    "note": "Released Android v1.18.0, fresh installation. Media preview and download-history screenshots are not yet available."
+  },
+  "chunkreader": {
+    "cover": {
+      "key": "chunkreader/promo/promo-small-440x280-cr.png",
+      "caption": "ChunkReader promotional artwork"
+    },
+    "shots": [
+      {
+        "key": "chunkreader/screenshots/chunkreader-immersive-hd.png",
+        "caption": "Immersive reading"
+      },
+      {
+        "key": "chunkreader/screenshots/chunkreader-navigation-hd.png",
+        "caption": "Section navigation"
+      },
+      {
+        "key": "chunkreader/screenshots/chunkreader-focus-hd.png",
+        "caption": "In-page focus"
+      },
+      {
+        "key": "chunkreader/originals/chunk-history.png",
+        "caption": "Reading history and notes"
+      }
+    ],
+    "style": "banner",
+    "bg": "#181923",
+    "note": "Screens captured from the released extension using a demonstration article; history is from the store listing."
+  },
+  "online-album-plugin": {
+    "cover": {
+      "key": "online-album-plugin/promo/promo-small-440x280-oap.png",
+      "caption": "OnlineAlbumPlugin promotional artwork"
+    },
+    "shots": [
+      {
+        "key": "online-album-plugin/screenshots/screenshot-1-library-en.png",
+        "caption": "Media library"
+      },
+      {
+        "key": "online-album-plugin/screenshots/screenshot-2-inspector-en.png",
+        "caption": "Metadata inspector"
+      },
+      {
+        "key": "online-album-plugin/screenshots/screenshot-3-culling-en.png",
+        "caption": "Image culling"
+      },
+      {
+        "key": "online-album-plugin/screenshots/screenshot-4-series-en.png",
+        "caption": "Series grouping"
+      }
+    ],
+    "style": "banner",
+    "bg": "#101013"
+  },
+  "topic-navigator": {
+    "cover": {
+      "key": "topic-navigator/originals/topic-cover.png",
+      "caption": "Official store artwork"
+    },
+    "shots": [
+      {
+        "key": "topic-navigator/screenshots/topic-fixture-overview.png",
+        "caption": "Example conversation"
+      },
+      {
+        "key": "topic-navigator/screenshots/topic-anchor.png",
+        "caption": "Topic anchors"
+      },
+      {
+        "key": "topic-navigator/screenshots/topic-menu.png",
+        "caption": "Topic navigation menu"
+      }
+    ],
+    "style": "art",
+    "bg": "#25234b",
+    "note": "Released extension v1.0.3 captured with a fictional conversation."
+  },
+  "local-media-ai": {
+    "cover": {
+      "key": "local-media-ai/originals/localmedia-architecture.png",
+      "caption": "Architecture overview"
+    },
+    "shots": [
+      {
+        "key": "local-media-ai/screenshots/localmedia-keyframes.png",
+        "caption": "CLI keyframe extraction — actual execution"
+      }
+    ],
+    "style": "window",
+    "bg": "#102431",
+    "heading": "Technical diagrams",
+    "note": "Architecture based on the 0.2.0 working tree; keyframe extraction was run using the existing CLI. Other modules are not runtime demonstrations."
+  },
+  "mychronicle": {
+    "cover": null,
+    "shots": [],
+    "icon": {
+      "key": "mychronicle/icons/icon.png",
+      "caption": "MyChronicle brand icon"
+    },
+    "style": "icon",
+    "bg": "#e9e9fa",
+    "note": "Product screenshots are not yet available."
+  },
+  "video-clip-manager": {
+    "cover": null,
+    "shots": [],
+    "style": "text",
+    "note": "Product screenshots are not yet available."
+  },
+  "file-organizer": {
+    "cover": null,
+    "shots": [],
+    "style": "text",
+    "note": "Product screenshots are not yet available."
+  }
+}

@@ -1,0 +1,23 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { messages } from '../i18n/messages.ts';
+import { translate } from '../i18n/site-copy.ts';
+import { routeFor, type Locale, type Page } from '../i18n/routes.ts';
+interface Props { locale: Locale; page: Page }
+const { locale, page } = Astro.props;
+const text = messages[locale];
+const nav = ['home', 'projects', 'resume'] as const;
+const active = page.kind === 'project' ? 'projects' : page.kind;
+const theme = translate(locale).theme;
+---
+<header class="bar"><div class="shell bar-inner">
+  <a class="brand" href={routeFor(locale, { kind: 'home' })}><span class="mark" aria-hidden="true">JL</span>joopererer</a>
+  <nav class="navigation" aria-label={text.navigation}>
+    {nav.map(kind => <a class="navlink" href={routeFor(locale, { kind })} aria-current={active === kind ? 'page' : undefined}>{text[kind]}</a>)}
+  </nav>
+  <div class="tools">
+    <a class="social" href="https://github.com/joopererer" target="_blank" rel="noopener noreferrer" data-contact="github">GitHub ↗</a>
+    <LanguageSwitcher {locale} {page} />
+    <button type="button" class="iconbtn" id="theme" aria-label={theme} title={theme} aria-pressed="false" data-js-control inert>☾</button>
+  </div>
+</div></header>

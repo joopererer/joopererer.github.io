@@ -1,0 +1,49 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import resumes from '../content/resumes.json';
+import assets from '../content/public-assets.json';
+import { messages } from '../i18n/messages.ts';
+import { translate } from '../i18n/site-copy.ts';
+import type { Locale } from '../i18n/routes.ts';
+const { locale } = Astro.props as { locale: Locale };
+const t = translate(locale);
+const resume = resumes[locale];
+const pdf = (id: string, asset: { path: string; sha256: string }) =>
+  ({ id, path: asset.path, revision: asset.sha256.slice(0, 16) });
+const tracks = [
+  { ...pdf('mobile', assets.pdfs.mobile), title: 'Mobile · Flutter / Android' },
+  { ...pdf('systems', assets.pdfs.systems), title: 'Systèmes · Rust / C++' },
+  { ...pdf('web', assets.pdfs.web), title: 'Web · Next.js / TypeScript' },
+];
+const selected = locale === 'fr' ? tracks[0] : pdf(`general-${locale}`, assets.pdfs[locale]);
+const preview = { en: 'Preview PDF', fr: 'Prévisualiser le PDF', zh: '预览 PDF' }[locale];
+---
+<section class="page-head"><h1>{messages[locale].resume}</h1><p>{t.resumeDesc}</p></section>
+<div class="resume-controls">
+  <div class="resume-lang-label">{t.online}<LanguageSwitcher {locale} page={{ kind: 'resume' }} compact /></div>
+  <button type="button" class="btn" id="print" data-js-control inert>{t.print}</button>
+</div>
+<section class="download-panel">
+  <div><h2>{t.downloadTitle}</h2><p>{t.downloadDesc}</p></div>
+  <div class="download-options">
+    {locale === 'fr' && <>
+      <select id="track" class="selector" aria-label={t.version} data-js-control inert>
+        {tracks.map(track => <option value={track.path} data-cv-id={track.id} data-cv-revision={track.revision}>{track.title}</option>)}
+      </select>
+      <noscript>{tracks.map(track => <>
+        <a class="btn" href={track.path} target="_blank" rel="noopener noreferrer">{track.title} · {preview} ↗</a>
+        <a class="btn" href={track.path} download>{track.title} · {t.download} ↓</a>
+      </>)}</noscript>
+    </>}
+    <a class="btn" id="preview-pdf" href={selected.path} target="_blank" rel="noopener noreferrer"
+      data-cv-event="cv_preview" data-cv-id={selected.id} data-cv-revision={selected.revision}
+      data-js-control={locale === 'fr' || undefined} inert={locale === 'fr'}>{preview} ↗</a>
+    <a class="btn primary" id="download" href={selected.path} download
+      data-cv-event="cv_download" data-cv-id={selected.id} data-cv-revision={selected.revision}
+      data-js-control={locale === 'fr' || undefined} inert={locale === 'fr'}>{t.download} ↓</a>
+  </div>
+</section>
+<article class="resume-card">
+  <header class="r-head" set:html={resume.head.replace('<h1>', '<h2>').replace('</h1>', '</h2>')} />
+  <div class="r-grid"><div set:html={resume.main} /><aside set:html={resume.aside} /></div>
+</article>

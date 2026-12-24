@@ -1,0 +1,26 @@
+---
+import type { Project } from '../content/projects.ts';
+import type { Locale } from '../i18n/routes.ts';
+interface Props { project: Project; locale: Locale; priority?: boolean; detail?: boolean }
+const { project, locale, priority = false, detail = false } = Astro.props;
+const { cover, icon } = project.media;
+const { style, bg, phone } = project.visual;
+const loading = priority || detail ? 'eager' : 'lazy';
+const fetchpriority = priority || detail ? 'high' : undefined;
+const sizes = detail
+  ? '(max-width: 520px) calc(100vw - 30px), (max-width: 850px) calc(100vw - 40px), (max-width: 1200px) 42vw, 520px'
+  : '(max-width: 520px) calc(100vw - 30px), (max-width: 850px) calc((100vw - 58px) / 2), 360px';
+---
+<div class:list={['cover', style]} style={{ '--cover': bg, '--cover-ink': project.fg }}>
+  {cover ? <img class="cover-image" src={cover.path}
+      srcset={cover.preview && `${cover.preview.path} ${cover.preview.width}w, ${cover.path} ${cover.width}w`}
+      sizes={cover.preview && sizes} width={cover.width} height={cover.height} alt={cover.alt[locale]} {loading} {fetchpriority} />
+    : phone && icon ? <>
+      <img class="phone-logo" src={icon.path} width={icon.width} height={icon.height} alt="" {loading} />
+      <img class="phone-screen" src={phone.path}
+        srcset={phone.preview && `${phone.preview.path} ${phone.preview.width}w, ${phone.path} ${phone.width}w`}
+        sizes={phone.preview && '(max-width: 520px) 46vw, 260px'}
+        width={phone.width} height={phone.height} alt={phone.alt[locale]} {loading} {fetchpriority} />
+    </> : icon ? <img src={icon.path} width={icon.width} height={icon.height} alt={icon.alt[locale]} {loading} {fetchpriority} />
+    : <div class="cover-center"><span class="cover-symbol" aria-hidden="true">{project.symbol}</span><span class="cover-title">{project.name}</span></div>}
+</div>

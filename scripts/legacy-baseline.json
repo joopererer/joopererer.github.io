@@ -1,0 +1,7 @@
+{
+  "easysave/index.html": { "bytes": 6643, "sha256": "a22ec4a2f5b07f2c9d036e363a7de8e6b45aa2f3d7612be97def83c48d619335" },
+  "easysave/privacy/index.html": { "bytes": 13189, "sha256": "85f494937a5a5166815b015da968541397498719c79a64203ad232c0fac90cd6" },
+  ".well-known/assetlinks.json": { "bytes": 311, "sha256": "948f8c897cddcd8c69daa8a9fe71e10526c7080a53a3ce44e128076902b12235" },
+  "CNAME": { "bytes": 14, "sha256": "99e7d1eb6df9eb8851c2823ccc84e6a851b537c6dbe4b7aac5718a1cf9a619ec" },
+  ".nojekyll": { "bytes": 1, "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b" }
+}

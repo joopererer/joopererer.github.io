@@ -1,0 +1,61 @@
+{
+  "prototypeGitBlob": "957bbd7afa3c5bb488f39464e3e6461e4941366e",
+  "projects": {
+    "unisearch": {
+      "sha256": "39b5bba6a42233bb390aef2e5d2bbd635eecfa046fc8db3a4db99fb5d1ba69f3",
+      "features": 4
+    },
+    "openpick": {
+      "sha256": "fbd62223691a7829c821cc94c27f43853089c982a52805f146c025cce4cf2bc7",
+      "features": 4
+    },
+    "shredly": {
+      "sha256": "e429e003da32e46d3da7826dfbbdd90bb283ee66eae7c14f286e5dface8b1ddc",
+      "features": 4
+    },
+    "video-clip-manager": {
+      "sha256": "bcf2bbeb96ebd6b259bbe54506b5a34592eee91867fd2baa60ad4810a6d99a3f",
+      "features": 4
+    },
+    "file-organizer": {
+      "sha256": "d9653e1327d3b8e4a1a31709e070f41918dbade02e2c9bdceca90ca0024f8473",
+      "features": 4
+    },
+    "mychronicle": {
+      "sha256": "3ef74a8039302f04ce5ef6722f3f40c4a62b7449f3d4cdb9c6bc1cc9caa0cc58",
+      "features": 4
+    },
+    "easysave": {
+      "sha256": "88b80b0fd72b90f7da36d666f7420b995941889db3d9796d253c24ae1ed9205e",
+      "features": 4
+    },
+    "chunkreader": {
+      "sha256": "1561bf9a5378ebd09461e4b83f6ad2f45c8793c78a99dc0b8231cdea455a3176",
+      "features": 4
+    },
+    "topic-navigator": {
+      "sha256": "df17062700b61e697e99db66c4a1144ff2b851097f3810c490d439ed36df7cbe",
+      "features": 3
+    },
+    "online-album-plugin": {
+      "sha256": "e65f7a36d11be2993ec34bebd65a134fd0d37de10bf751f8232c17d30bdd2749",
+      "features": 3
+    },
+    "local-media-ai": {
+      "sha256": "7d7e89b110c18d46a0b659b03a38d8ff47c142bce41ac559025f953eec2fb996",
+      "features": 3
+    }
+  },
+  "resumes": {
+    "en": "6529e0831365d1777c5a45a62fa301bff3d9ace6b790bb0c69d23b049dcf1352",
+    "fr": "d3f3cbae59b48d8e3b70822fe184aba5487dccdcebba40dce34b541cc7e6f23c",
+    "zh": "41442db7ff2984ccd3e3a4523f079da5368d693dcee46c59b604a9d1e2089325"
+  },
+  "pdfs": {
+    "CV_Jiawei_LI_Public_General_EN.pdf": "252530306b2282bf22669cea0643be5af77ca7e2705447c2df7ad8dbc4296ab6",
+    "CV_Jiawei_LI_Public_General_ZH.pdf": "9b7367b8a02588d2e40fd39d493f22dddc6ccfc4848d32c2f25bc0939629e788",
+    "CV_Jiawei_LI_Public_Mobile.pdf": "7657c26d425f96b29293258fec3a4506a151a0f5bc2d8acb25db374cf287b0c9",
+    "CV_Jiawei_LI_Public_Systems.pdf": "44fb33974691d5f94b3a8782683eba9bf6925420315f50b3f21a2a1d981f1e3e",
+    "CV_Jiawei_LI_Public_Web.pdf": "71df54970d7e9448fd009d43dc12bb49ad18abccd7d7c038e8c279a4b8629506"
+  }
+}

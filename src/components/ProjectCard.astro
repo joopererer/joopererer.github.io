@@ -1,0 +1,22 @@
+---
+import ProjectCover from './ProjectCover.astro';
+import type { Project } from '../content/projects.ts';
+import { routeFor, type Locale } from '../i18n/routes.ts';
+import { categoryLabels, statusLabels, translate } from '../i18n/site-copy.ts';
+interface Props { project: Project; locale: Locale; priority?: boolean; heading?: 'h2' | 'h3' }
+const { project, locale, priority = false, heading: Heading = 'h3' } = Astro.props;
+const copy = project.copy[locale];
+const href = routeFor(locale, { kind: 'project', slug: project.slug });
+const category = categoryLabels[project.category][locale];
+---
+<article class="project-card" data-project={project.slug} data-category-value={project.category} data-status-value={project.status}
+  data-search={[project.name, copy.summary, category, ...project.technologies].join(' ')}>
+  <a class="card-cover" href={href} aria-label={project.visual.style === 'text' ? undefined : translate(locale).view + ' · ' + project.name}><ProjectCover {project} {locale} {priority} /></a>
+  <div class="card-body">
+    <div class="project-meta"><span>{category}</span><span class="status" data-status={project.status}>{statusLabels[project.status][locale]}</span></div>
+    <Heading><a href={href}>{project.name}</a></Heading>
+    <p>{copy.summary}</p>
+    <div class="stack">{project.technologies.map(tech => <span class="tag">{tech}</span>)}</div>
+    <a class="card-link" href={href} aria-label={translate(locale).view + ' · ' + project.name}>{translate(locale).view} <span aria-hidden="true">→</span></a>
+  </div>
+</article>

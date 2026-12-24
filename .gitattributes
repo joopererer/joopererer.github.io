@@ -1,0 +1,2 @@
+# The public tree is copied byte-for-byte into the production artifact.
+public/** -text

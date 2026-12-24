@@ -1,0 +1,17 @@
+---
+import { languageNames, messages } from '../i18n/messages.ts';
+import { htmlLanguage, locales, routeFor, type Locale, type Page } from '../i18n/routes.ts';
+interface Props { locale: Locale; page: Page; compact?: boolean }
+const { locale, page, compact = false } = Astro.props;
+---
+{compact ? <nav class="lang-group" aria-label={messages[locale].languages}>
+  {locales.map(option => <a class:list={['filter', { active: option === locale }]} data-language={option}
+    href={routeFor(option, page)} lang={htmlLanguage[option]} hreflang={htmlLanguage[option]}
+    aria-current={option === locale ? 'page' : undefined}>{languageNames[option]}</a>)}
+</nav> : <details class="language-switch">
+  <summary class="btn" aria-label={messages[locale].languages + ' · ' + languageNames[locale]}>{languageNames[locale]}</summary>
+  <nav aria-label={messages[locale].languages}>
+    {locales.map(option => <a data-language={option} href={routeFor(option, page)} lang={htmlLanguage[option]}
+      hreflang={htmlLanguage[option]} aria-current={option === locale ? 'page' : undefined}>{languageNames[option]}</a>)}
+  </nav>
+</details>}

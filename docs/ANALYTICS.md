@@ -2,7 +2,7 @@
 
 ## 开关与数据范围
 
-默认关闭。启用需要用现有生产构建入口 `npm run build:production`，并在该次构建环境设置 `PUBLIC_ANALYTICS_ENABLED=true`。静态页面只有重新构建才会采用新开关。关停时移除该变量或设为 `false`，通过正式流程发布关闭版。启用前完成下方的账号和三语隐私说明检查。
+默认关闭。用 `PUBLIC_ANALYTICS_ENABLED=true` 和 `npm run build:production` 可做本地生产模式测试，浏览器测试必须拦截收集端。合并后的日常工作流通过 `analytics_enabled` 控制构建，`deploy` 独立控制是否申请发布。正式启用前完成下方账户与三语隐私说明确认，并由维护者在 `github-pages` 环境用 `PORTFOLIO_ANALYTICS_APPROVED_SHA` 明确批准该提交。关停用同一发布流程审批关闭版。[发布与回滚](RELEASE.md)
 
 | 配置 | 值或行为 |
 | --- | --- |

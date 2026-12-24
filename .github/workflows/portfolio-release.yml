@@ -1,11 +1,14 @@
-# Install only this file under .github/workflows/ from the reviewed bootstrap.
-name: Portfolio V2.0 release
+name: Portfolio Pages release
 
 on:
   workflow_dispatch:
     inputs:
       deploy:
         description: Request deployment after artifact verification and environment approval
+        type: boolean
+        default: false
+      analytics_enabled:
+        description: Build with analytics enabled. Production approval is recorded separately.
         type: boolean
         default: false
 
@@ -15,19 +18,17 @@ concurrency:
   group: portfolio-v2-pages-release
   cancel-in-progress: false
 
-env:
-  CANDIDATE_SHA: aea4593ed1b1b08541405abc41013be419abfcc7
-  MANIFEST: docs/portfolio/W4A1_PRODUCTION_SHA256SUMS.json
-  MANIFEST_SHA256: b1b5a77ae61866f241cdf8911bcdefcc55638181a0ec8b0ffff876200dc53dfe
-
 jobs:
   build:
-    if: github.repository == 'joopererer/joopererer.github.io' && github.ref == 'refs/heads/master' && github.run_attempt == 1
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'joopererer/joopererer.github.io' && github.ref == 'refs/heads/master' && github.run_attempt == 1
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
       actions: read
+    outputs:
+      pages_artifact_id: ${{ steps.upload.outputs.artifact_id }}
+      zip_sha256: ${{ steps.download.outputs.zip_sha256 }}
     steps:
       - name: Require maintainer approval policy for deployment requests
         if: inputs.deploy
@@ -35,40 +36,36 @@ jobs:
           set -euo pipefail
           curl --fail --silent --show-error --max-time 20 \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/environments/github-pages" |
-            jq -e '(.can_admins_bypass == false) and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == false and (.reviewers | length == 1) and .reviewers[0].type == "User" and .reviewers[0].reviewer.login == "joopererer")' >/dev/null
+            jq -e '(.id == 13276129309) and (.can_admins_bypass == false) and (.deployment_branch_policy.custom_branch_policies == true) and any(.protection_rules[]; .type == "required_reviewers" and .prevent_self_review == false and (.reviewers | length == 1) and .reviewers[0].type == "User" and .reviewers[0].reviewer.login == "joopererer")' >/dev/null
           curl --fail --silent --show-error --max-time 20 \
             "https://api.github.com/repos/$GITHUB_REPOSITORY/environments/github-pages/deployment-branch-policies" |
             jq -e '(.total_count == 1) and .branch_policies[0].type == "branch" and .branch_policies[0].name == "master"' >/dev/null
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.CANDIDATE_SHA }}
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Check frozen source and manifest
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          printf '%s  %s\n' "$MANIFEST_SHA256" "$MANIFEST" | sha256sum --check
-          jq -e 'length == 115 and has(".well-known/assetlinks.json") and has(".nojekyll")' "$MANIFEST" >/dev/null
+      - name: Verify the selected commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '24.19.0'
+          node-version-file: .nvmrc
           package-manager-cache: false
-      - name: Build and verify the frozen candidate
+      - name: Build and verify the release candidate
+        env:
+          PUBLIC_ANALYTICS_ENABLED: ${{ inputs.analytics_enabled }}
         run: |
           set -euo pipefail
           npm install --global npm@11.17.0 --no-audit --no-fund
           npm ci --no-audit --no-fund
           npm run check
           npm test
+          python3 -m unittest discover -s tests -p 'test_release_*.py'
           npm run build
           npm run test:preview
           npm run build:production
-          npm run verify:production
           npm run test:release
-          printf '%s  %s\n' "$MANIFEST_SHA256" "$MANIFEST" | sha256sum --check
-          tar --dereference --hard-dereference --directory dist-production \
-            -cf "$RUNNER_TEMP/verify-pages.tar" --exclude=.git --exclude=.github .
-          python3 scripts/verify-pages-archive.py "$RUNNER_TEMP/verify-pages.tar" "$MANIFEST"
+          mkdir "$RUNNER_TEMP/release-evidence"
+          node scripts/prepare-pages-release.mjs "$PUBLIC_ANALYTICS_ENABLED" "$RUNNER_TEMP/release-evidence/SHA256SUMS.json"
       - name: Upload the checked Pages tree
         id: upload
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -78,291 +75,78 @@ jobs:
           retention-days: 7
           include-hidden-files: true
       - name: Download the actual upload from this run by artifact ID with bounded retry
+        id: download
         env:
           GH_TOKEN: ${{ github.token }}
           PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
-          EXPECTED_ARTIFACT_NAME: github-pages
           DOWNLOAD_DIR: ${{ runner.temp }}/downloaded-pages
-        run: |
-          python3 - <<'PY'
-          import hashlib
-          import json
-          import os
-          import re
-          import shutil
-          import sys
-          import time
-          import urllib.error
-          import urllib.parse
-          import urllib.request
-          import zipfile
-          from pathlib import Path
-
-          BACKOFF_SECONDS = (5, 10, 20, 30, 45)
-          MAX_RETRY_SECONDS = 180
-          REQUEST_TIMEOUT = 30
-          RETRYABLE_HTTP = {404, 408, 429, 500, 502, 503, 504}
-          SHA256_RE = re.compile(r"^sha256:([0-9a-f]{64})$")
-
-
-          class FatalError(RuntimeError):
-              """Non-retryable verification, identity, permission, or integrity error."""
-
-
-          class RetryableError(RuntimeError):
-              """Transient visibility, network, or server error eligible for bounded retry."""
-
-
-          class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, req, fp, code, msg, headers, newurl):
-                  new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
-                  if new_req is None:
-                      return None
-                  old_host = urllib.parse.urlparse(req.full_url).hostname
-                  new_host = urllib.parse.urlparse(newurl).hostname
-                  if old_host != new_host:
-                      new_req.remove_header("Authorization")
-                      new_req.remove_header("X-github-api-version")
-                  return new_req
-
-
-          def build_opener():
-              return urllib.request.build_opener(SafeRedirectHandler())
-
-
-          def api_headers(token):
-              return {
-                  "Accept": "application/vnd.github+json",
-                  "Authorization": f"Bearer {token}",
-                  "X-GitHub-Api-Version": "2022-11-28",
-                  "User-Agent": "joopererer-portfolio-release-verify",
-              }
-
-
-          def http_get_bytes(opener, url, headers, *, allow_404_retry):
-              req = urllib.request.Request(url, headers=headers, method="GET")
-              try:
-                  with opener.open(req, timeout=REQUEST_TIMEOUT) as resp:
-                      return resp.read()
-              except urllib.error.HTTPError as exc:
-                  if exc.code == 404 and not allow_404_retry:
-                      raise FatalError(f"HTTP 404 from {url}") from exc
-                  if exc.code in RETRYABLE_HTTP:
-                      raise RetryableError(f"HTTP {exc.code} from {url}") from exc
-                  raise FatalError(f"Non-retryable HTTP {exc.code} from {url}") from exc
-              except (urllib.error.URLError, TimeoutError, OSError) as exc:
-                  raise RetryableError(f"Network error accessing {url}: {exc}") from exc
-
-
-          def find_artifact_in_run(opener, repo, run_id, artifact_id, expected_name, token):
-              headers = api_headers(token)
-              expected_url = (
-                  f"https://api.github.com/repos/{repo}/actions/artifacts/{artifact_id}/zip"
-              )
-              page = 1
-              while True:
-                  list_url = (
-                      f"https://api.github.com/repos/{repo}/actions/runs/{run_id}"
-                      f"/artifacts?per_page=100&page={page}"
-                  )
-                  raw = http_get_bytes(opener, list_url, headers, allow_404_retry=True)
-                  try:
-                      data = json.loads(raw.decode("utf-8"))
-                  except Exception as exc:
-                      raise FatalError(f"Invalid JSON from artifacts API: {exc}") from exc
-                  if not isinstance(data, dict) or not isinstance(data.get("artifacts"), list):
-                      raise FatalError("Unexpected artifacts API response shape")
-                  artifacts = data["artifacts"]
-                  total_count = data.get("total_count", len(artifacts))
-                  for item in artifacts:
-                      if not isinstance(item, dict):
-                          continue
-                      if item.get("id") == artifact_id:
-                          if item.get("name") != expected_name:
-                              raise FatalError(
-                                  f"Artifact name mismatch: expected {expected_name!r}, got {item.get('name')!r}"
-                              )
-                          if item.get("expired") is not False:
-                              raise FatalError(f"Artifact {artifact_id} is expired or missing flag")
-                          wf_run = item.get("workflow_run") or {}
-                          if wf_run.get("id") != run_id:
-                              raise FatalError(
-                                  f"Artifact workflow_run.id mismatch: expected {run_id}, got {wf_run.get('id')!r}"
-                              )
-                          digest = item.get("digest") or ""
-                          if not SHA256_RE.match(digest):
-                              raise FatalError(f"Missing or invalid artifact digest: {digest!r}")
-                          dl_url = item.get("archive_download_url") or ""
-                          if dl_url != expected_url:
-                              raise FatalError(
-                                  f"Unexpected archive_download_url: {dl_url!r} (expected {expected_url!r})"
-                              )
-                          return item
-                  if page * 100 >= total_count or not artifacts:
-                      break
-                  page += 1
-              raise RetryableError(
-                  f"Artifact ID {artifact_id} not yet visible in run {run_id}"
-              )
-
-
-          def extract_and_verify_zip(zip_path, expected_digest, download_dir):
-              match = SHA256_RE.match(expected_digest)
-              if not match:
-                  raise FatalError(f"Invalid expected digest format: {expected_digest!r}")
-              expected_hex = match.group(1)
-              actual_hex = hashlib.sha256(zip_path.read_bytes()).hexdigest()
-              if actual_hex != expected_hex:
-                  raise FatalError(
-                      f"Artifact ZIP SHA-256 mismatch: expected {expected_hex}, got {actual_hex}"
-                  )
-              try:
-                  with zipfile.ZipFile(zip_path, "r") as zf:
-                      names = zf.namelist()
-                      if names != ["artifact.tar"]:
-                          raise FatalError(
-                              f"Unexpected ZIP entries: {names!r} (expected ['artifact.tar'])"
-                          )
-                      info = zf.getinfo("artifact.tar")
-                      if (info.external_attr >> 16) & 0o170000 == 0o120000:
-                          raise FatalError("Refusing symlink artifact.tar inside ZIP")
-                      tar_path = download_dir / "artifact.tar"
-                      with zf.open(info, "r") as src, open(tar_path, "wb") as dst:
-                          shutil.copyfileobj(src, dst)
-              except zipfile.BadZipFile as exc:
-                  raise FatalError(f"Corrupt artifact ZIP: {exc}") from exc
-              return actual_hex
-
-
-          def download_with_retry(
-              *,
-              repo,
-              run_id_str,
-              artifact_id_str,
-              expected_name,
-              token,
-              download_dir,
-              opener=None,
-              sleep_fn=time.sleep,
-              monotonic_fn=time.monotonic,
-              backoff_seconds=BACKOFF_SECONDS,
-              max_retry_seconds=MAX_RETRY_SECONDS,
-          ):
-              if repo != "joopererer/joopererer.github.io":
-                  raise FatalError(f"Unexpected repository: {repo!r}")
-              if not re.fullmatch(r"[0-9]+", run_id_str or ""):
-                  raise FatalError(f"Invalid GITHUB_RUN_ID: {run_id_str!r}")
-              if not re.fullmatch(r"[0-9]+", artifact_id_str or ""):
-                  raise FatalError(f"Invalid PAGES_ARTIFACT_ID: {artifact_id_str!r}")
-              if not token:
-                  raise FatalError("GH_TOKEN is empty")
-
-              run_id = int(run_id_str)
-              artifact_id = int(artifact_id_str)
-              opener = opener or build_opener()
-              download_dir = Path(download_dir)
-              download_dir.mkdir(parents=True, exist_ok=True)
-              zip_path = download_dir / "artifact.zip"
-
-              start = monotonic_fn()
-              max_attempts = len(backoff_seconds) + 1
-              for attempt in range(1, max_attempts + 1):
-                  try:
-                      artifact = find_artifact_in_run(
-                          opener, repo, run_id, artifact_id, expected_name, token
-                      )
-                      print(
-                          f"Attempt {attempt}/{max_attempts}: found artifact "
-                          f"{artifact_id} ({artifact['name']}, {artifact.get('size_in_bytes')} bytes, "
-                          f"digest={artifact['digest']})"
-                      )
-                      zip_bytes = http_get_bytes(
-                          opener,
-                          artifact["archive_download_url"],
-                          api_headers(token),
-                          allow_404_retry=True,
-                      )
-                      zip_path.write_bytes(zip_bytes)
-                      actual_zip_sha = extract_and_verify_zip(
-                          zip_path, artifact["digest"], download_dir
-                      )
-                      zip_path.unlink(missing_ok=True)
-                      print(
-                          f"Artifact ZIP SHA-256 verified: {actual_zip_sha} "
-                          f"(attempt {attempt}/{max_attempts})"
-                      )
-                      return actual_zip_sha
-                  except FatalError:
-                      zip_path.unlink(missing_ok=True)
-                      raise
-                  except RetryableError as exc:
-                      zip_path.unlink(missing_ok=True)
-                      elapsed = monotonic_fn() - start
-                      if attempt >= max_attempts or elapsed >= max_retry_seconds:
-                          raise RuntimeError(
-                              f"Exhausted retries after {attempt} attempt(s) "
-                              f"({elapsed:.1f}s elapsed): {exc}"
-                          ) from exc
-                      wait_s = min(backoff_seconds[attempt - 1], max(0.0, max_retry_seconds - elapsed))
-                      print(
-                          f"Attempt {attempt}/{max_attempts} transient error: {exc}; "
-                          f"retrying in {wait_s:.1f}s (elapsed {elapsed:.1f}s/{max_retry_seconds}s)",
-                          flush=True,
-                      )
-                      sleep_fn(wait_s)
-
-
-          def main():
-              download_with_retry(
-                  repo=os.environ.get("GITHUB_REPOSITORY", ""),
-                  run_id_str=os.environ.get("GITHUB_RUN_ID", ""),
-                  artifact_id_str=os.environ.get("PAGES_ARTIFACT_ID", ""),
-                  expected_name=os.environ.get("EXPECTED_ARTIFACT_NAME", "github-pages"),
-                  token=os.environ.get("GH_TOKEN", ""),
-                  download_dir=os.environ.get("DOWNLOAD_DIR", ""),
-              )
-
-
-          if __name__ == "__main__":
-              try:
-                  main()
-              except Exception as exc:
-                  print(f"::error::{exc}", file=sys.stderr)
-                  sys.exit(1)
-          PY
-      - name: Verify the actual uploaded tar
+        run: python3 scripts/download-pages-artifact.py
+      - name: Verify the actual uploaded tar and record provenance
         env:
           PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          ZIP_SHA256: ${{ steps.download.outputs.zip_sha256 }}
+          ANALYTICS_ENABLED: ${{ inputs.analytics_enabled }}
+          DEPLOY_REQUESTED: ${{ inputs.deploy }}
         run: |
           set -euo pipefail
+          evidence="$RUNNER_TEMP/release-evidence"
           tar_path="$RUNNER_TEMP/downloaded-pages/artifact.tar"
-          [[ "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ ]]
           test -f "$tar_path"
-          python3 scripts/verify-pages-archive.py "$tar_path" "$MANIFEST"
+          [[ "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ && "$ZIP_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          python3 scripts/verify-pages-archive.py "$tar_path" "$evidence/SHA256SUMS.json"
+          jq -n --arg commit "$GITHUB_SHA" --arg run_id "$GITHUB_RUN_ID" \
+            --arg artifact_id "$PAGES_ARTIFACT_ID" --arg zip_sha256 "$ZIP_SHA256" \
+            --arg tar_sha256 "$(sha256sum "$tar_path" | cut -d ' ' -f 1)" \
+            --arg manifest_sha256 "$(sha256sum "$evidence/SHA256SUMS.json" | cut -d ' ' -f 1)" \
+            --argjson analytics_enabled "$ANALYTICS_ENABLED" --argjson deploy_requested "$DEPLOY_REQUESTED" \
+            '{ $commit, $run_id, $artifact_id, $zip_sha256, $tar_sha256, $manifest_sha256, $analytics_enabled, $deploy_requested }' > "$evidence/release.json"
           {
-            printf 'Candidate: `%s`\n\n' "$CANDIDATE_SHA"
-            printf 'Verified Pages artifact ID: `%s`\n\n' "$PAGES_ARTIFACT_ID"
-            printf 'Uploaded tar SHA-256: `%s`\n' "$(sha256sum "$tar_path" | cut -d ' ' -f 1)"
+            printf '### Verified Pages artifact\n\n```json\n'
+            cat "$evidence/release.json"
+            printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the manifest and provenance
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pages-release-evidence
+          path: ${{ runner.temp }}/release-evidence
+          if-no-files-found: error
+          retention-days: 30
 
   deploy:
-    if: inputs.deploy && github.run_attempt == 1
+    if: inputs.deploy && github.event_name == 'workflow_dispatch' && github.repository == 'joopererer/joopererer.github.io' && github.ref == 'refs/heads/master' && github.run_attempt == 1
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - name: Verify recorded maintainer approval for this run
+      - name: Verify the same-run approval and artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ARTIFACT_ID: ${{ needs.build.outputs.pages_artifact_id }}
+          EXPECTED_ZIP_SHA256: ${{ needs.build.outputs.zip_sha256 }}
+          ANALYTICS_ENABLED: ${{ inputs.analytics_enabled }}
+          ANALYTICS_APPROVED_SHA: ${{ vars.PORTFOLIO_ANALYTICS_APPROVED_SHA }}
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --max-time 20 \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
+          if [[ "$ANALYTICS_ENABLED" == true && "$ANALYTICS_APPROVED_SHA" != "$GITHUB_SHA" ]]; then
+            echo '::error::Analytics deployment requires explicit approval for this exact commit after account and privacy review.'
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" |
             jq -e 'any(.[]; .state == "approved" and .user.login == "joopererer" and any(.environments[]; .id == 13276129309 and .name == "github-pages"))' >/dev/null
+          [[ "$EXPECTED_ARTIFACT_ID" =~ ^[0-9]+$ && "$EXPECTED_ZIP_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" |
+            jq -e --arg id "$EXPECTED_ARTIFACT_ID" --arg run "$GITHUB_RUN_ID" --arg digest "sha256:$EXPECTED_ZIP_SHA256" \
+              '.total_count == 1 and (.artifacts | length) == 1 and (.artifacts[0] |
+                (.id | tostring) == $id and .name == "github-pages" and .expired == false and
+                (.workflow_run.id | tostring) == $run and .digest == $digest)' >/dev/null
       - name: Deploy the verified artifact from this run
         id: pages
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

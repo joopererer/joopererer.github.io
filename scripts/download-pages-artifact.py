@@ -161,6 +161,7 @@ def download_with_retry(
     monotonic_fn=time.monotonic,
     backoff_seconds=BACKOFF_SECONDS,
     max_retry_seconds=MAX_RETRY_SECONDS,
+    pinned_digest=None,
 ):
     if repo != "joopererer/joopererer.github.io":
         raise FatalError(f"Unexpected repository: {repo!r}")
@@ -192,6 +193,8 @@ def download_with_retry(
             artifact = find_artifact_in_run(
                 opener, repo, run_id, artifact_id, expected_name, token, request_timeout
             )
+            if pinned_digest is not None and artifact["digest"] != pinned_digest:
+                raise FatalError("Artifact metadata digest differs from the reviewed original")
             print(
                 f"Attempt {attempt}/{max_attempts}: found artifact "
                 f"{artifact_id} ({artifact['name']}, {artifact.get('size_in_bytes')} bytes, "

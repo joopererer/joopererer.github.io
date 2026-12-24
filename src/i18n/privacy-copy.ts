@@ -24,7 +24,7 @@ export const privacyCopy = {
       },
       {
         title: 'Service provider, location and retention',
-        text: 'Umami Software, Inc. provides Umami Cloud. The service receives connection information such as IP address and browser user agent to handle requests and derive approximate location and device information. Umami offers EU and US analytics storage. The storage region for this site is pending confirmation, and production analytics will stay off until the selected region is confirmed and published here. The published Hobby plan retains analytics for six months. Infrastructure and security processing may occur outside the storage region, with separate retention for operational logs or backups under the provider’s terms.',
+        text: 'Umami Software, Inc. provides Umami Cloud. The service receives connection information such as IP address and browser user agent to handle requests and derive approximate location and device information. The analytics storage region selected for this site is Frankfurt, EU. Production analytics is currently off. The published Hobby plan retains analytics for six months. The retention settings applicable to this account will be confirmed before enablement. Infrastructure and security processing may occur outside the storage region, with separate retention for operational logs or backups under the provider’s terms.',
       },
       {
         title: 'Your choices and rights',
@@ -49,7 +49,7 @@ export const privacyCopy = {
       },
       {
         title: 'Prestataire, localisation et conservation',
-        text: 'Umami Software, Inc. fournit le service Umami Cloud. Il reçoit des informations de connexion, comme l’adresse IP et l’agent utilisateur, pour traiter les requêtes et déduire une localisation approximative et le type d’appareil. Umami propose un stockage des statistiques dans l’Union européenne ou aux États-Unis. La région de ce site reste à confirmer. La mesure en production restera désactivée jusqu’à la confirmation et la publication de cette information ici. Selon l’offre Hobby publiée, les statistiques sont conservées six mois. Certains traitements d’infrastructure et de sécurité peuvent avoir lieu hors de la région de stockage. Les journaux techniques et sauvegardes peuvent suivre les durées prévues par le prestataire.',
+        text: 'Umami Software, Inc. fournit le service Umami Cloud. Il reçoit des informations de connexion, comme l’adresse IP et l’agent utilisateur, pour traiter les requêtes et déduire une localisation approximative et le type d’appareil. La région de stockage choisie pour ce site est Francfort, dans l’Union européenne. La mesure en production est actuellement désactivée. Selon l’offre Hobby publiée, les statistiques sont conservées six mois. La durée applicable à ce compte sera confirmée avant activation. Certains traitements d’infrastructure et de sécurité peuvent avoir lieu hors de la région de stockage. Les journaux techniques et sauvegardes peuvent suivre les durées prévues par le prestataire.',
       },
       {
         title: 'Vos choix et vos droits',
@@ -74,7 +74,7 @@ export const privacyCopy = {
       },
       {
         title: '服务提供方、存储地区和保留期限',
-        text: '统计服务由 Umami Software, Inc. 的 Umami Cloud 提供。服务会接收 IP 地址和浏览器 User-Agent 等连接信息以处理请求，并推断大致地区及设备类型。Umami 提供欧盟和美国两个统计数据存储区域。本网站的实际区域待确认，在确认并在本页公布前，正式站点保持统计关闭。根据 Umami 公布的 Hobby 方案，分析数据保留六个月。基础设施和安全处理可能发生在存储区域之外，运行日志及备份可能适用服务商规定的其他保留期限。',
+        text: '统计服务由 Umami Software, Inc. 的 Umami Cloud 提供。服务会接收 IP 地址和浏览器 User-Agent 等连接信息以处理请求，并推断大致地区及设备类型。本网站选择的统计数据存储区域为欧盟法兰克福。正式站点当前保持统计关闭。根据 Umami 公布的 Hobby 方案，分析数据保留六个月，本账户适用的实际期限将在启用前确认。基础设施和安全处理可能发生在存储区域之外，运行日志及备份可能适用服务商规定的其他保留期限。',
       },
       {
         title: '你的选择与数据权利',

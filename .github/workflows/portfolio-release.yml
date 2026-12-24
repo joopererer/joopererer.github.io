@@ -11,6 +11,14 @@ on:
         description: Build with analytics enabled. Production approval is recorded separately.
         type: boolean
         default: false
+      restore_v20:
+        description: Reuse the exact reviewed V2.0 tar instead of building current source.
+        type: boolean
+        default: false
+      restore_archive_asset_id:
+        description: Optional repository release asset ID holding the original V2.0 ZIP.
+        type: string
+        default: ''
 
 permissions: {}
 
@@ -27,9 +35,22 @@ jobs:
       contents: read
       actions: read
     outputs:
-      pages_artifact_id: ${{ steps.upload.outputs.artifact_id }}
+      pages_artifact_id: ${{ steps.upload.outputs.artifact_id || steps.upload_restore.outputs.artifact-id }}
       zip_sha256: ${{ steps.download.outputs.zip_sha256 }}
     steps:
+      - name: Validate restore inputs
+        env:
+          RESTORE_V20: ${{ inputs.restore_v20 }}
+          RESTORE_ASSET_ID: ${{ inputs.restore_archive_asset_id }}
+          ANALYTICS_ENABLED: ${{ inputs.analytics_enabled }}
+        run: |
+          set -euo pipefail
+          if [[ "$RESTORE_V20" == true ]]; then
+            test "$ANALYTICS_ENABLED" = false
+            [[ -z "$RESTORE_ASSET_ID" || "$RESTORE_ASSET_ID" =~ ^[1-9][0-9]*$ ]]
+          else
+            test -z "$RESTORE_ASSET_ID"
+          fi
       - name: Require maintainer approval policy for deployment requests
         if: inputs.deploy
         run: |
@@ -47,10 +68,12 @@ jobs:
       - name: Verify the selected commit
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: "!inputs.restore_v20"
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
       - name: Build and verify the release candidate
+        if: "!inputs.restore_v20"
         env:
           PUBLIC_ANALYTICS_ENABLED: ${{ inputs.analytics_enabled }}
         run: |
@@ -67,6 +90,7 @@ jobs:
           mkdir "$RUNNER_TEMP/release-evidence"
           node scripts/prepare-pages-release.mjs "$PUBLIC_ANALYTICS_ENABLED" "$RUNNER_TEMP/release-evidence/SHA256SUMS.json"
       - name: Upload the checked Pages tree
+        if: "!inputs.restore_v20"
         id: upload
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -74,19 +98,39 @@ jobs:
           path: dist-production
           retention-days: 7
           include-hidden-files: true
+      - name: Prepare the original V2.0 archive from the selected source
+        if: inputs.restore_v20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESTORE_ASSET_ID: ${{ inputs.restore_archive_asset_id }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "$RESTORE_ASSET_ID" ]]; then args=(--archive-asset-id "$RESTORE_ASSET_ID"); fi
+          python3 scripts/prepare-v20-restore.py "$RUNNER_TEMP/restore" "$RUNNER_TEMP/release-evidence" "${args[@]}"
+      - name: Upload the unchanged V2.0 inner TAR
+        if: inputs.restore_v20
+        id: upload_restore
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/restore/artifact.tar
+          if-no-files-found: error
+          retention-days: 7
       - name: Download the actual upload from this run by artifact ID with bounded retry
         id: download
         env:
           GH_TOKEN: ${{ github.token }}
-          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id || steps.upload_restore.outputs.artifact-id }}
           DOWNLOAD_DIR: ${{ runner.temp }}/downloaded-pages
         run: python3 scripts/download-pages-artifact.py
       - name: Verify the actual uploaded tar and record provenance
         env:
-          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id || steps.upload_restore.outputs.artifact-id }}
           ZIP_SHA256: ${{ steps.download.outputs.zip_sha256 }}
           ANALYTICS_ENABLED: ${{ inputs.analytics_enabled }}
           DEPLOY_REQUESTED: ${{ inputs.deploy }}
+          RESTORE_V20: ${{ inputs.restore_v20 }}
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/release-evidence"
@@ -94,12 +138,17 @@ jobs:
           test -f "$tar_path"
           [[ "$PAGES_ARTIFACT_ID" =~ ^[0-9]+$ && "$ZIP_SHA256" =~ ^[0-9a-f]{64}$ ]]
           python3 scripts/verify-pages-archive.py "$tar_path" "$evidence/SHA256SUMS.json"
+          tar_sha="$(sha256sum "$tar_path" | cut -d ' ' -f 1)"
+          if [[ "$RESTORE_V20" == true ]]; then
+            jq -e --arg sha "$tar_sha" '.tar_sha256 == $sha' "$evidence/restore-source.json" >/dev/null
+          fi
           jq -n --arg commit "$GITHUB_SHA" --arg run_id "$GITHUB_RUN_ID" \
             --arg artifact_id "$PAGES_ARTIFACT_ID" --arg zip_sha256 "$ZIP_SHA256" \
-            --arg tar_sha256 "$(sha256sum "$tar_path" | cut -d ' ' -f 1)" \
+            --arg tar_sha256 "$tar_sha" \
             --arg manifest_sha256 "$(sha256sum "$evidence/SHA256SUMS.json" | cut -d ' ' -f 1)" \
             --argjson analytics_enabled "$ANALYTICS_ENABLED" --argjson deploy_requested "$DEPLOY_REQUESTED" \
-            '{ $commit, $run_id, $artifact_id, $zip_sha256, $tar_sha256, $manifest_sha256, $analytics_enabled, $deploy_requested }' > "$evidence/release.json"
+            --argjson restore_v20 "$RESTORE_V20" \
+            '{ $commit, $run_id, $artifact_id, $zip_sha256, $tar_sha256, $manifest_sha256, $analytics_enabled, $deploy_requested, $restore_v20 }' > "$evidence/release.json"
           {
             printf '### Verified Pages artifact\n\n```json\n'
             cat "$evidence/release.json"
@@ -135,7 +184,8 @@ jobs:
           ANALYTICS_APPROVED_SHA: ${{ vars.PORTFOLIO_ANALYTICS_APPROVED_SHA }}
         run: |
           set -euo pipefail
-          if [[ "$ANALYTICS_ENABLED" == true && "$ANALYTICS_APPROVED_SHA" != "$GITHUB_SHA" ]]; then
+          if [[ "$ANALYTICS_ENABLED" == true ]] &&
+            [[ ! "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ || "$ANALYTICS_APPROVED_SHA" != "$GITHUB_SHA" ]]; then
             echo '::error::Analytics deployment requires explicit approval for this exact commit after account and privacy review.'
             exit 1
           fi

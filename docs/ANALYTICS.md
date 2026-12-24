@@ -19,7 +19,7 @@
 
 1. 在 Umami Cloud 账户中确认 Hobby、个人独享账号、Website ID、网站域名和实际存储区域。优先核实 EU 存储。适用 DPA、跨境处理、子处理方、运行日志和备份保留仍需确认，存储区域不能覆盖这些处理。保持 Website 和 Board 的分享项为空，保持录屏、热图及各类第三方集成关闭。[Cloud FAQ](https://docs.umami.is/docs/cloud/faq) · [服务条款](https://umami.is/terms) · [隐私政策](https://umami.is/privacy) · [DPA](https://umami.is/dpa) · [子处理方](https://umami.is/subprocessors)
 2. 采用明确同意。CNIL 对无同意访问统计有特定限制，包括仅服务站点本身的受众测量、统计匿名、避免跨站追踪或数据复用及评估服务商配置和数据传输。本轮无法根据公开条款和一段跟踪代码确认实际账号满足豁免。上线前对实际配置留档并以已确认的参数完成隐私说明。[CNIL 访问统计要求](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience) · [CNIL 自评工具](https://www.cnil.fr/sites/default/files/2025-07/outil_d_auto-evaluation_mesure_d_audience.pdf)
-3. 已添加独立说明 `/privacy/`、`/fr/privacy/`、`/zh/privacy/`，由页脚和统计设置进入，禁用统计或 JS 时仍可访问。正式启用前，在三语文案确认并发布维护者的适用身份，以及现有公开邮箱 `joopererer@gmail.com` 是否用于处理数据权利请求。核实并填入账户实际存储地区和保留期限，同时记录适用于该账户的条款与 DPA 版本、处理区域及潜在跨境传输。三语文案同源维护于 [privacy-copy.ts](../src/i18n/privacy-copy.ts)，实际区域未确认时保持生产统计关闭。
+3. 已添加独立说明 `/privacy/`、`/fr/privacy/`、`/zh/privacy/`，由页脚和统计设置进入，禁用统计或 JS 时仍可访问。维护者提供的设置截图确认了欧盟法兰克福存储区域，已同步到 [三语文案](../src/i18n/privacy-copy.ts)。正式启用前仍须确认实际订阅和保留期限、适用条款与 DPA、维护者身份和现有公开邮箱是否受理数据权利请求，并核对网站及私有 Board 分享状态。
 
 ## 私有简体中文 Dashboard
 

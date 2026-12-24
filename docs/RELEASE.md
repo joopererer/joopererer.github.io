@@ -34,6 +34,8 @@ sha256sum verified-original-artifact.zip artifact.tar original-SHA256SUMS.json
 python3 scripts/verify-pages-archive.py artifact.tar original-SHA256SUMS.json
 ```
 
-确切制品回滚使用经另外审查并授权的专用手动恢复运行。恢复入口须锁定经审核的历史来源和预期摘要，将原始 `artifact.tar` 保持原字节上传为恢复运行自己的 `github-pages` Artifact。校验同运行上传的 ZIP、内层 TAR 摘要和原文件清单，通过同一个受保护环境及审批记录验证后发布。日常发布入口目前只构建当前 `master`，历史包路径需要通过后续审查落地。禁止在构建下载失败时选择其他运行的包。若同时要关闭统计，选择有可证来源的关闭版。恢复后记录新的 Deployment ID，并重跑保护路径和静态文件验收。
+V2.0 有单独的恢复模式，先在 `master` 手动选择 `restore_v20=true`、`deploy=false`、`analytics_enabled=false` 演练。默认只使用代码锁定的 W4 原运行与 Artifact。原 Artifact 过期后，维护者可经授权把原始 ZIP 保存在同仓库受控的 Release 资产中，并明确填写 `restore_archive_asset_id`。两种来源是互斥选择，下载失败会停止。恢复代码核对原 ZIP、TAR 和清单摘要及全量文件，将原始 `artifact.tar` 保持原字节上传为当前运行自己的 `github-pages` Artifact，再下载和验证当前运行实际上传的 ZIP 与 TAR。
+
+真正需要回滚时，另行授权新的恢复运行，显式选择 `deploy=true` 并审查同一运行的制品和 `restore-source.json`。仍使用原 `github-pages` 环境及审批记录验证。V2.0 的恢复模式拒绝 `analytics_enabled=true`。正常构建模式拒绝提供恢复资产 ID。恢复后记录新 Deployment ID 并重跑保护路径和静态文件验收。
 
 截至 W6-D.1，已上线的 V2.0 证据为 Run `51350942111`、Artifact `17669717798`、Deployment `8793085062`。实际 ZIP SHA-256 为 `af1a2a54d033c30d62b2a583080e920254e69b65fd72308072929a42b04b8629`，内层 TAR SHA-256 为 `7ad0b6ceb3c67d50a64b1e50474a82b88bee18bcce050568456afa86f1c8d91e`。迁移前七文件旧站归档另行保存。[V2.0 运行](https://github.com/joopererer/joopererer.github.io/actions/runs/51350942111) · [V2.0 原清单](portfolio/W4A1_PRODUCTION_SHA256SUMS.json)

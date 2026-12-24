@@ -111,6 +111,13 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(self.waits, [])
         self.assert_no_artifact()
 
+    def test_restore_rejects_a_different_published_digest_before_download(self):
+        data = build_zip()
+        with self.assertRaisesRegex(download_pages.FatalError, "reviewed original"):
+            self.download([(LIST, metadata(data))], pinned_digest="sha256:" + "0" * 64)
+        self.assertEqual(self.waits, [])
+        self.assert_no_artifact()
+
     def test_retry_budget_bounds_attempts_and_request_timeouts(self):
         script = [(LIST, 503), (LIST, 503)]
         with self.assertRaisesRegex(RuntimeError, "Exhausted retries"):

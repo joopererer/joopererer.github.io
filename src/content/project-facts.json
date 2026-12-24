@@ -1,0 +1,232 @@
+[
+  {
+    "name": "UniSearch",
+    "category": "Mobile",
+    "status": "Released",
+    "symbol": "U",
+    "bg": "#dbe7f6",
+    "fg": "#42628b",
+    "slug": "unisearch",
+    "technologies": [
+      "Flutter",
+      "Android",
+      "Local AI"
+    ],
+    "links": [
+      {
+        "labelKey": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.joopererer.unisearch"
+      }
+    ],
+    "featuredOrder": 1
+  },
+  {
+    "name": "OpenPick",
+    "category": "Web",
+    "status": "MVP",
+    "symbol": "O",
+    "bg": "#deebe2",
+    "fg": "#467658",
+    "slug": "openpick",
+    "technologies": [
+      "Next.js",
+      "Supabase",
+      "pgvector"
+    ],
+    "links": [
+      {
+        "labelKey": "Live website",
+        "url": "https://openpick.joopererer.com"
+      }
+    ],
+    "featuredOrder": 2
+  },
+  {
+    "name": "Shredly",
+    "category": "Desktop",
+    "status": "Released",
+    "symbol": "S",
+    "bg": "#efe1d7",
+    "fg": "#95624c",
+    "slug": "shredly",
+    "technologies": [
+      "Tauri",
+      "Rust",
+      "React"
+    ],
+    "links": [
+      {
+        "labelKey": "GitHub",
+        "url": "https://github.com/joopererer/shredly"
+      },
+      {
+        "labelKey": "Releases",
+        "url": "https://github.com/joopererer/shredly/releases"
+      }
+    ],
+    "featuredOrder": 3
+  },
+  {
+    "name": "Video Clip Manager",
+    "category": "Desktop",
+    "status": "In development",
+    "symbol": "VC",
+    "bg": "#e2e4f2",
+    "fg": "#62679b",
+    "slug": "video-clip-manager",
+    "technologies": [
+      "Flutter",
+      "Desktop"
+    ],
+    "links": [
+      {
+        "labelKey": "GitHub",
+        "url": "https://github.com/joopererer/video_clip_manager"
+      }
+    ]
+  },
+  {
+    "name": "File Organizer",
+    "category": "Desktop",
+    "status": "In development",
+    "symbol": "F",
+    "bg": "#dfebef",
+    "fg": "#527991",
+    "slug": "file-organizer",
+    "technologies": [
+      "Flutter",
+      "Rust",
+      "SQLite"
+    ],
+    "links": [
+      {
+        "labelKey": "GitHub profile",
+        "url": "https://github.com/joopererer"
+      }
+    ]
+  },
+  {
+    "name": "MyChronicle",
+    "category": "Web",
+    "status": "In development",
+    "symbol": "M",
+    "bg": "#f0e2e4",
+    "fg": "#9c6272",
+    "slug": "mychronicle",
+    "technologies": [
+      "Next.js",
+      "TypeScript"
+    ],
+    "links": []
+  },
+  {
+    "name": "EasySave",
+    "category": "Mobile",
+    "status": "Released",
+    "symbol": "E",
+    "bg": "#e7dfed",
+    "fg": "#805d96",
+    "slug": "easysave",
+    "technologies": [
+      "Flutter",
+      "Android"
+    ],
+    "links": [
+      {
+        "labelKey": "Overview",
+        "url": "https://www.joopererer.com/easysave/"
+      },
+      {
+        "labelKey": "GitHub",
+        "url": "https://github.com/joopererer/EasySave"
+      }
+    ],
+    "featuredOrder": 4
+  },
+  {
+    "name": "ChunkReader",
+    "category": "Extensions",
+    "status": "Released",
+    "symbol": "CR",
+    "bg": "#efead8",
+    "fg": "#897638",
+    "slug": "chunkreader",
+    "technologies": [
+      "TypeScript",
+      "Browser extension"
+    ],
+    "links": [
+      {
+        "labelKey": "Chrome Web Store",
+        "url": "https://chromewebstore.google.com/detail/pmbhphnafmgmhhohapifibgfjponhaja"
+      },
+      {
+        "labelKey": "GitHub",
+        "url": "https://github.com/joopererer/chunk-reader-extention"
+      }
+    ],
+    "featuredOrder": 5
+  },
+  {
+    "name": "Topic Navigator",
+    "category": "Extensions",
+    "status": "Released",
+    "symbol": "TN",
+    "bg": "#dde6f0",
+    "fg": "#4f7196",
+    "slug": "topic-navigator",
+    "technologies": [
+      "TypeScript",
+      "Browser extension"
+    ],
+    "links": [
+      {
+        "labelKey": "Chrome Web Store",
+        "url": "https://chromewebstore.google.com/detail/topic-navigator/beekbleccbdjfddegookdonfbnlbognc"
+      },
+      {
+        "labelKey": "GitHub",
+        "url": "https://github.com/joopererer/topic-navigator-extention"
+      }
+    ]
+  },
+  {
+    "name": "OnlineAlbumPlugin",
+    "category": "Extensions",
+    "status": "Released",
+    "symbol": "OA",
+    "bg": "#dcece7",
+    "fg": "#4d796d",
+    "slug": "online-album-plugin",
+    "technologies": [
+      "TypeScript",
+      "React"
+    ],
+    "links": [
+      {
+        "labelKey": "Chrome Web Store",
+        "url": "https://chromewebstore.google.com/detail/mldllfmmdgpejnigbaocgmnidmakgcnm"
+      }
+    ],
+    "featuredOrder": 6
+  },
+  {
+    "name": "local-media-ai",
+    "category": "Libraries",
+    "status": "Open source",
+    "symbol": "AI",
+    "bg": "#dce9f2",
+    "fg": "#50798e",
+    "slug": "local-media-ai",
+    "technologies": [
+      "Rust",
+      "Local AI"
+    ],
+    "links": [
+      {
+        "labelKey": "GitHub profile",
+        "url": "https://github.com/joopererer"
+      }
+    ]
+  }
+]

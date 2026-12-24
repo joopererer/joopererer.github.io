@@ -1,0 +1,38 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import resumes from '../content/resumes.json';
+import assets from '../content/public-assets.json';
+import { messages } from '../i18n/messages.ts';
+import { translate } from '../i18n/site-copy.ts';
+import type { Locale } from '../i18n/routes.ts';
+const { locale } = Astro.props as { locale: Locale };
+const t = translate(locale);
+const resume = resumes[locale];
+const tracks = [
+  { path: assets.pdfs.mobile.path, title: 'Mobile · Flutter / Android' },
+  { path: assets.pdfs.systems.path, title: 'Systèmes · Rust / C++' },
+  { path: assets.pdfs.web.path, title: 'Web · Next.js / TypeScript' },
+];
+const path = locale === 'fr' ? tracks[0].path : assets.pdfs[locale].path;
+---
+<section class="page-head"><h1>{messages[locale].resume}</h1><p>{t.resumeDesc}</p></section>
+<div class="resume-controls">
+  <div class="resume-lang-label">{t.online}<LanguageSwitcher {locale} page={{ kind: 'resume' }} compact /></div>
+  <button type="button" class="btn" id="print" data-js-control inert>{t.print}</button>
+</div>
+<section class="download-panel">
+  <div><h2>{t.downloadTitle}</h2><p>{t.downloadDesc}</p></div>
+  <div class="download-options">
+    {locale === 'fr' && <>
+      <select id="track" class="selector" aria-label={t.version} data-js-control inert>
+        {tracks.map(track => <option value={track.path}>{track.title}</option>)}
+      </select>
+      <noscript>{tracks.map(track => <a class="btn" href={track.path} download>{track.title} ↓</a>)}</noscript>
+    </>}
+    <a class="btn primary" id="download" href={path} download data-js-control={locale === 'fr' || undefined} inert={locale === 'fr'}>{t.download} ↓</a>
+  </div>
+</section>
+<article class="resume-card">
+  <header class="r-head" set:html={resume.head.replace('<h1>', '<h2>').replace('</h1>', '</h2>')} />
+  <div class="r-grid"><div set:html={resume.main} /><aside set:html={resume.aside} /></div>
+</article>

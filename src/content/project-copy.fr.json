@@ -1,0 +1,109 @@
+{
+  "unisearch": {
+    "summary": "Retrouvez vos photos en langage naturel, directement sur votre appareil.",
+    "overview": "Disponible sur Google Play, UniSearch associe l’indexation sémantique locale à la recherche d’images similaires. Vous pouvez ainsi retrouver vos photos sans dépendre d’un service en ligne.",
+    "features": [
+      "Recherche sémantique sur l’appareil",
+      "Recherche de photos similaires",
+      "Gestion et téléchargement des modèles d’IA locaux",
+      "Reconnaissance de texte et recherche sur le Web"
+    ]
+  },
+  "openpick": {
+    "summary": "Découvrez des logiciels libres et identifiez le bon fichier d’installation.",
+    "overview": "OpenPick est un MVP Web qui aide à découvrir des applications open source. Il s’appuie sur des métadonnées IA structurées, une recherche hybride et les informations de publication GitHub. Les applications sont présentées dans une grille de cartes adaptative ou dans une vue de type catalogue.",
+    "features": [
+      "Recherche hybride par mots-clés et vecteurs",
+      "Liens de téléchargement adaptés au système",
+      "Synchronisation des versions GitHub",
+      "Interface multilingue et thèmes clair et sombre"
+    ]
+  },
+  "shredly": {
+    "summary": "Une simulation interactive et tactile de destruction de captures d’écran.",
+    "overview": "Cette simulation de bureau transforme les captures déposées en une expérience de déchiquetage avec effets physiques, sonores et plusieurs types de coupe. La version Windows simule l’opération sans supprimer les fichiers d’origine.",
+    "features": [
+      "Coupe en bandes, croisée et micro-coupe",
+      "File d’images et dynamique réaliste du papier",
+      "Choix de matières et retour sonore",
+      "Compactage et annulation"
+    ]
+  },
+  "video-clip-manager": {
+    "summary": "Organisez, prévisualisez et gérez les extraits de vos vidéos locales.",
+    "overview": "Cet outil de bureau sert à organiser des vidéos et les extraits qui en sont tirés. Il propose une bibliothèque, des fonctions de prévisualisation et de montage, des listes de lecture et une indexation sémantique locale.",
+    "features": [
+      "Bibliothèque d’extraits et tags",
+      "Prévisualisation et réglage des points d’entrée et de sortie",
+      "Listes et file de lecture",
+      "Indexation locale assistée par IA"
+    ]
+  },
+  "file-organizer": {
+    "summary": "Recherchez vos fichiers locaux par leur contenu.",
+    "overview": "Cet outil de gestion de fichiers combine une interface Flutter pour le bureau, une intégration Rust, des représentations vectorielles et l’OCR. Il aide à trouver et à organiser des fichiers sans dépendre d’une recherche en ligne.",
+    "features": [
+      "Recherche sémantique locale",
+      "Intégration Rust via FFI",
+      "Indexation OCR et métadonnées",
+      "Gestion de fichiers sur ordinateur"
+    ]
+  },
+  "mychronicle": {
+    "summary": "Consignez vos connaissances, projets et souvenirs, puis reliez-les.",
+    "overview": "MyChronicle est un journal personnel de connaissances et d’activités qui organise les entrées dans le temps, avec entités, tags et extraction de métadonnées. Le projet explore les liens entre les événements et les médias au fil du temps.",
+    "features": [
+      "Notes et entrées chronologiques",
+      "Relations entre entités et tags",
+      "Extraction et recherche de métadonnées",
+      "Organisation de connaissances personnelles"
+    ]
+  },
+  "easysave": {
+    "summary": "Enregistrez des médias avec leurs métadonnées de provenance et des analyseurs actualisables.",
+    "overview": "Cet outil de capture et de téléchargement multimédia prend en charge plusieurs plateformes. Il conserve les informations de provenance dans les métadonnées XMP et utilise des modules d’analyse signés, mis à jour dynamiquement.",
+    "features": [
+      "Téléchargement d’images et de vidéos",
+      "Provenance intégrée en XMP",
+      "Mises à jour signées des analyseurs",
+      "Gestion des médias"
+    ]
+  },
+  "chunkreader": {
+    "summary": "Lisez les articles longs et les PDF par sections de taille adaptée.",
+    "overview": "Cette extension Chrome découpe les contenus longs en sections faciles à lire. Elle prend en charge le comptage d’unités de texte dans plusieurs langues, la lecture de PDF et des stratégies de découpage adaptatif.",
+    "features": [
+      "Lecture d’articles longs et de PDF",
+      "Comptage multilingue des unités de texte",
+      "Analyse de PDF à deux colonnes",
+      "Stratégies de découpage adaptatif"
+    ]
+  },
+  "topic-navigator": {
+    "summary": "Parcourez de longues conversations avec un plan et une recherche par mots-clés.",
+    "overview": "Cette extension de navigateur facilite la navigation dans les longues conversations de ChatGPT, Gemini et Claude avec une barre latérale, une chronologie, un plan et une recherche.",
+    "features": [
+      "Barre latérale de conversation",
+      "Chronologie et plan",
+      "Recherche par mots-clés"
+    ]
+  },
+  "online-album-plugin": {
+    "summary": "Consultez et gérez plus facilement vos albums photo en ligne.",
+    "overview": "Cette extension Chrome simplifie la consultation d’albums photo en ligne et leur gestion par lots.",
+    "features": [
+      "Consultation d’albums photo",
+      "Gestion par lots",
+      "Flux de travail dans le navigateur"
+    ]
+  },
+  "local-media-ai": {
+    "summary": "Des composants natifs de traitement local des médias.",
+    "overview": "Ce projet open source développe des composants d’IA réutilisables pour l’indexation sémantique, la recherche et l’intégration de l’inférence sur l’appareil.",
+    "features": [
+      "Représentations vectorielles locales des médias",
+      "Indexation sémantique et recherche",
+      "Composants d’intégration natifs"
+    ]
+  }
+}

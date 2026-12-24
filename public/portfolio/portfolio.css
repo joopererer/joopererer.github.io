@@ -1,0 +1,37 @@
+[hidden] { display: none !important; }
+[data-js-control][inert] { visibility: hidden; }
+.card-cover { display: block; }
+.project-title { margin-top: 12px; overflow-wrap: anywhere; }
+.crumb a, .gallery-note a, .resume-card .project h3 a { text-decoration: underline; text-underline-offset: .15em; }
+.feature-title { margin-top: 30px; }
+.empty .btn { margin-top: 15px; }
+.language-switch { position: relative; }
+.language-switch summary { cursor: pointer; white-space: nowrap; padding: 6px 10px; min-height: 36px; }
+.language-switch summary::-webkit-details-marker { display: none; }
+.language-switch nav { position: absolute; z-index: 4; right: 0; top: calc(100% + 6px); min-width: max-content; padding: 5px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.language-switch nav a { display: block; border-radius: 8px; padding: 7px 12px; }
+.language-switch nav a[aria-current], .language-switch nav a:hover { background: var(--soft); }
+.gallery-note summary { cursor: pointer; }
+.media-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(4px, 2vw, 14px); }
+.media-stage .iconbtn { font-size: 24px; }
+.media-preview { touch-action: pan-y pinch-zoom; min-width: 0; }
+.media-dialog [hidden] { display: none; }
+.r-head .identity h2 { font-size: clamp(26px, 4vw, 42px); margin: 0; }
+:lang(zh-CN) { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .bar .tools { gap: 5px; }
+  .bar .social { display: none; }
+  .media-stage .iconbtn { width: 34px; min-width: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+.media-stage [data-prev] { grid-column: 1; grid-row: 1; }
+.media-preview { grid-column: 2; grid-row: 1; }
+.media-stage [data-next] { grid-column: 3; grid-row: 1; }
+.media-dialog button { touch-action: manipulation; }
+
+@media (max-width: 360px) {
+  .section-header { flex-wrap: wrap; }
+}

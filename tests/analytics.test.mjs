@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { consentChoice, eventData, pageviewPayload } from '../public/portfolio/analytics.js';
+import { consentChoice, eventData, pageviewPayload, shouldShowBanner } from '../public/portfolio/analytics.js';
 
 test('only an unexpired, explicit stored choice is recognized', () => {
   const now = 100;
@@ -31,6 +31,27 @@ test('CV events allow only the approved identifier and the exact revision offere
   assert.deepEqual(eventData('resume_view', cv, context), { locale: 'fr' });
   assert.equal(eventData('cv_download', { ...cv, cv_revision: '0123456789abcdef' }, context), null);
   assert.equal(eventData('cv_download', { ...cv, cv_id: 'web' }, context), null);
+});
+
+test('consent banner shows only on eligible first visits without an active choice', () => {
+  const base = {
+    enabled: true,
+    isPortfolioPage: true,
+    browserAllows: true,
+    excluded: false,
+    blockedByStorage: false,
+    storedChoice: null,
+    kind: 'home',
+  };
+  assert.equal(shouldShowBanner(base), true);
+  assert.equal(shouldShowBanner({ ...base, enabled: false }), false);
+  assert.equal(shouldShowBanner({ ...base, isPortfolioPage: false }), false);
+  assert.equal(shouldShowBanner({ ...base, browserAllows: false }), false);
+  assert.equal(shouldShowBanner({ ...base, excluded: true }), false);
+  assert.equal(shouldShowBanner({ ...base, blockedByStorage: true }), false);
+  assert.equal(shouldShowBanner({ ...base, storedChoice: 'allow' }), false);
+  assert.equal(shouldShowBanner({ ...base, storedChoice: 'deny' }), false);
+  assert.equal(shouldShowBanner({ ...base, kind: 'privacy' }), false);
 });
 
 test('pageviews keep only canonical route, coarse referrer and supported browser metrics', () => {

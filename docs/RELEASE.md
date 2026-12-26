@@ -39,3 +39,15 @@ V2.0 有单独的恢复模式，先在 `master` 手动选择 `restore_v20=true`�
 真正需要回滚时，另行授权新的恢复运行，显式选择 `deploy=true` 并审查同一运行的制品和 `restore-source.json`。仍使用原 `github-pages` 环境及审批记录验证。V2.0 的恢复模式拒绝 `analytics_enabled=true`。正常构建模式拒绝提供恢复资产 ID。恢复后记录新 Deployment ID 并重跑保护路径和静态文件验收。
 
 截至 W6-D.1，已上线的 V2.0 证据为 Run `51350942111`、Artifact `17669717798`、Deployment `8793085062`。实际 ZIP SHA-256 为 `af1a2a54d033c30d62b2a583080e920254e69b65fd72308072929a42b04b8629`，内层 TAR SHA-256 为 `7ad0b6ceb3c67d50a64b1e50474a82b88bee18bcce050568456afa86f1c8d91e`。迁移前七文件旧站归档另行保存。[V2.0 运行](https://github.com/joopererer/joopererer.github.io/actions/runs/51350942111) · [V2.0 原清单](portfolio/W4A1_PRODUCTION_SHA256SUMS.json)
+
+
+## V2.1.1 正式生产记录（W6-G）
+
+- Tag / Release：[`v2.1.1`](https://github.com/joopererer/joopererer.github.io/releases/tag/v2.1.1)（Asset ID `943968193`，`5,334,922` 字节）
+- Source Commit：`f450b7bae8f627b7314fbfdcd45554b45ab6b431`
+- Run ID / Deployment ID：`51881564157` / `8854208040`
+- Artifact ID：`17885389379`（`github-pages`）· `17885743699`（`pages-release-evidence`）
+- ZIP SHA-256：`4e231f7fc2542664b64f45e099074db4f792bd6d408985f3df3910c02b7ade14`
+- TAR SHA-256：`31c4fe6270d8580d5e643aa3e001bf32890fc48753f0e4ada61efa1a8adb7ee1`
+- 清单 SHA-256：`29c71081b2ef8eb51a1e45cb1b9e77f179373eb7a0023b3f188905755388bde7`
+- V2.0.0 长期回滚资产：Release [`v2.0.0`](https://github.com/joopererer/joopererer.github.io/releases/tag/v2.0.0)（Asset ID `943782870`）

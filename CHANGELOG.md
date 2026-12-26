@@ -29,3 +29,9 @@ All notable changes to the Joopererer Portfolio are documented in this file.
 
 - Released multilingual static Portfolio V2.0 (115 verified files, including 5 protected baseline files and 5 public PDFs).
 - Archived verified production ZIP under GitHub Release `v2.0.0` (asset ID `943782870`).
+
+### Production Deployment (V2.1.1)
+
+- Tag / Release: `v2.1.1` (asset ID `943968193`, public production archive only)
+- Commit: `f450b7bae8f627b7314fbfdcd45554b45ab6b431`
+- Run ID: `51881564157` · Deployment ID: `8854208040` · Artifact ID: `17885389379`

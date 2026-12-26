@@ -92,3 +92,10 @@ Event properties 组件一次选择一个事件名和一个属性，可显示该
 2. 简历预览与下载分别选择 `cv_preview` 和 `cv_download`。固定相同日期、`cv_id` 和 `cv_revision` 后比较点击次数。两次计数无法判断是否为同一个人，也不能据此推断文件已读或已下载。
 3. 近 7 天用于发布后观察与排错，近 30 天作为日常对比默认值，近 90 天用于低流量项目的趋势观察。对比不同期间时记录相同的时区、事件、属性与筛选条件，区分上线日期和 PDF 版本更换日期。
 4. 官方 v3.5.1 的 Board Event properties 一次绑定一个事件和一个属性，输出单维度表或饼图。对多个属性交叉分析或同一属性的跨时段并列对比，在 Events 分别筛选和查看。未确认维护者实际账号已出现该 Board 卡片。若未显示，直接使用 Events 属性报表。[组件源码](https://github.com/umami-software/umami/blob/v3.5.1/src/app/%28main%29/websites/%5BwebsiteId%5D/events/BoardEventProperties.tsx)
+
+
+## V2.1.1 提示条与生产验收状态（W6-G）
+
+- 正式站点已启用主动同意模式的非阻塞式底部提示条（EN/FR/ZH、深浅主题、等宽等高拒绝/允许按钮）；未同意前零 Umami 请求，10 类事件与载荷不变。
+- 生产 Umami 后台已确认收到 4 类真实业务事件：`project_view`、`resume_view`、`cv_download`、`contact_click`（各 1 次）。
+- 若需临时关闭统计：在 `master` 手动发起 `portfolio-release.yml`（`deploy=true`, `analytics_enabled=false`）并人工审批部署关闭版。

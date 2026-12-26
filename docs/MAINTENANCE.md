@@ -13,3 +13,11 @@
 发布检查会对比 `scripts/legacy-baseline.json`，覆盖 CNAME、.nojekyll、App Links JSON 与 EasySave 两份 HTML 的原字节。UniSearch 隐私和 OpenPick 属于独立服务。如需改变兼容性文件，先单独审查对应生产入口和基线。
 
 提交前检查工作树和公开文件范围。预览产物、发布归档、屏幕截图测试输出、私人素材和凭证留在 Git 之外。统计字段、账户设置与启用门槛见 [中文统计手册](ANALYTICS.md)。
+
+
+## W6-G 更新（Portfolio V2.1.1）
+
+- 生产版本已升级至 `v2.1.1`（`f450b7bae8f627b7314fbfdcd45554b45ab6b431`，Run `51881564157`，Deployment `8854208040`）。
+- 首访统计提示条复用 `portfolio-analytics-v1`（180 天有效期）、DNT/GPC、`umami.disabled` 与跨标签页同步；未同意前零统计请求。
+- V2.0.0 与 V2.1.1 公开归档均已长期保存于 GitHub Releases（Asset ID `943782870` 与 `943968193`）。
+- W6 阶段状态：**COMPLETE**。

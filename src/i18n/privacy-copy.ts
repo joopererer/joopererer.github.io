@@ -24,11 +24,11 @@ export const privacyCopy = {
       },
       {
         title: 'Service provider, location and retention',
-        text: 'Umami Software, Inc. provides Umami Cloud. The service receives connection information such as IP address and browser user agent to handle requests and derive approximate location and device information. The analytics storage region selected for this site is Frankfurt, EU. Production analytics is currently off. The published Hobby plan retains analytics for six months. The retention settings applicable to this account will be confirmed before enablement. Infrastructure and security processing may occur outside the storage region, with separate retention for operational logs or backups under the provider’s terms.',
+        text: 'This portfolio is operated by Jiawei LI. Umami Software, Inc. provides Umami Cloud under the Hobby plan, governed by Umami’s terms of service and Data Processing Agreement (DPA). The service receives connection information such as IP address and browser user agent to handle requests and derive approximate location and device information. The analytics storage region for this site is Frankfurt, EU. Analytics data is retained for six months, and public sharing for both the website and dashboards is disabled. Infrastructure and security processing may occur outside the storage region, with separate retention for operational logs or backups under the provider’s terms.',
       },
       {
         title: 'Your choices and rights',
-        text: 'Open Analytics privacy in the footer to refuse or withdraw. When analytics is available, you can also allow it there. The browser stores your choice for 180 days. Withdrawal stops future measurement and does not erase data already sent. You may contact the portfolio about applicable rights, including access, correction, erasure, restriction and portability. You can also lodge a complaint with the French data protection authority, the CNIL.',
+        text: 'Open Analytics privacy in the footer to refuse or withdraw. When analytics is available, you can also allow it there. The browser stores your choice for 180 days. Withdrawal stops future measurement and does not erase data already sent. You may contact Jiawei LI via the portfolio privacy contact below about applicable rights, including access, correction, erasure, restriction and portability. You can also lodge a complaint with the French data protection authority, the CNIL.',
       },
     ],
     contact: 'Portfolio privacy contact',
@@ -49,11 +49,11 @@ export const privacyCopy = {
       },
       {
         title: 'Prestataire, localisation et conservation',
-        text: 'Umami Software, Inc. fournit le service Umami Cloud. Il reçoit des informations de connexion, comme l’adresse IP et l’agent utilisateur, pour traiter les requêtes et déduire une localisation approximative et le type d’appareil. La région de stockage choisie pour ce site est Francfort, dans l’Union européenne. La mesure en production est actuellement désactivée. Selon l’offre Hobby publiée, les statistiques sont conservées six mois. La durée applicable à ce compte sera confirmée avant activation. Certains traitements d’infrastructure et de sécurité peuvent avoir lieu hors de la région de stockage. Les journaux techniques et sauvegardes peuvent suivre les durées prévues par le prestataire.',
+        text: 'Ce portfolio est exploité par Jiawei LI. Umami Software, Inc. fournit le service Umami Cloud dans le cadre de l’offre Hobby, régi par les conditions d’utilisation et l’accord de traitement des données (DPA) d’Umami. Il reçoit des informations de connexion, comme l’adresse IP et l’agent utilisateur, pour traiter les requêtes et déduire une localisation approximative et le type d’appareil. La région de stockage des statistiques pour ce site est Francfort, dans l’Union européenne. Les données d’analyse sont conservées six mois, et le partage public du site comme des tableaux de bord est désactivé. Certains traitements d’infrastructure et de sécurité peuvent avoir lieu hors de la région de stockage. Les journaux techniques et sauvegardes peuvent suivre les durées prévues par le prestataire.',
       },
       {
         title: 'Vos choix et vos droits',
-        text: 'Ouvrez « Confidentialité des statistiques » en bas de page pour refuser ou retirer votre accord. Lorsque la mesure est proposée, vous pouvez aussi l’accepter à cet endroit. Votre navigateur conserve votre choix pendant 180 jours. Le retrait arrête les futures mesures et ne supprime pas les données déjà transmises. Vous pouvez contacter le portfolio pour exercer vos droits applicables, notamment d’accès, de rectification, d’effacement, de limitation et de portabilité, ou adresser une réclamation à la CNIL.',
+        text: 'Ouvrez « Confidentialité des statistiques » en bas de page pour refuser ou retirer votre accord. Lorsque la mesure est proposée, vous pouvez aussi l’accepter à cet endroit. Votre navigateur conserve votre choix pendant 180 jours. Le retrait arrête les futures mesures et ne supprime pas les données déjà transmises. Vous pouvez contacter Jiawei LI via l’adresse de contact ci-dessous pour exercer vos droits applicables, notamment d’accès, de rectification, d’effacement, de limitation et de portabilité, ou adresser une réclamation à la CNIL.',
       },
     ],
     contact: 'Contact confidentialité du portfolio',
@@ -74,11 +74,11 @@ export const privacyCopy = {
       },
       {
         title: '服务提供方、存储地区和保留期限',
-        text: '统计服务由 Umami Software, Inc. 的 Umami Cloud 提供。服务会接收 IP 地址和浏览器 User-Agent 等连接信息以处理请求，并推断大致地区及设备类型。本网站选择的统计数据存储区域为欧盟法兰克福。正式站点当前保持统计关闭。根据 Umami 公布的 Hobby 方案，分析数据保留六个月，本账户适用的实际期限将在启用前确认。基础设施和安全处理可能发生在存储区域之外，运行日志及备份可能适用服务商规定的其他保留期限。',
+        text: '本作品集的数据处理负责人为 Jiawei LI（李嘉伟）。统计服务由 Umami Software, Inc. 的 Umami Cloud Hobby 方案提供，并适用 Umami 的服务条款与数据处理协议（DPA）。服务会接收 IP 地址和浏览器 User-Agent 等连接信息以处理请求，并推断大致地区及设备类型。本网站的统计数据存储区域为欧盟法兰克福，分析数据保留六个月，网站及看板的公开分享均已关闭。基础设施和安全处理可能发生在存储区域之外，运行日志及备份可能适用服务商规定的其他保留期限。',
       },
       {
         title: '你的选择与数据权利',
-        text: '可在页脚「统计隐私设置」拒绝或撤回。统计可用时，也可在这里主动同意。浏览器将该选择保留 180 天。撤回会停止未来的统计，已发送的数据不会因此自动删除。你可通过作品集联系入口行使适用的数据权利，包括访问、更正、删除、限制处理和数据可携带，也可以向法国数据保护机构 CNIL 提出申诉。',
+        text: '可在页脚「统计隐私设置」拒绝或撤回。统计可用时，也可在这里主动同意。浏览器将该选择保留 180 天。撤回会停止未来的统计，已发送的数据不会因此自动删除。你可通过下方联系邮箱联系 Jiawei LI（李嘉伟）行使适用的数据权利，包括访问、更正、删除、限制处理和数据可携带，也可以向法国数据保护机构 CNIL 提出申诉。',
       },
     ],
     contact: '作品集隐私联系邮箱',

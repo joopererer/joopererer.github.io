@@ -22,6 +22,26 @@ export function consentChoice(stored, now = Date.now()) {
   return null;
 }
 
+export function shouldShowBanner({
+  enabled,
+  isPortfolioPage,
+  browserAllows,
+  excluded,
+  blockedByStorage,
+  storedChoice,
+  kind,
+}) {
+  return Boolean(
+    enabled &&
+    isPortfolioPage &&
+    browserAllows &&
+    !excluded &&
+    !blockedByStorage &&
+    storedChoice === null &&
+    kind !== 'privacy'
+  );
+}
+
 export function pageviewPayload(payload, pathname) {
   let referrer = '';
   try {
@@ -70,6 +90,9 @@ function initializeAnalytics(settings) {
   const status = settings.querySelector('[data-analytics-status]');
   const allow = settings.querySelector('[data-analytics-choice="allow"]');
   const deny = settings.querySelector('[data-analytics-choice="deny"]');
+  const banner = document.querySelector('[data-analytics-banner]');
+  const bannerAllow = banner?.querySelector('[data-analytics-choice="allow"]');
+  const bannerDeny = banner?.querySelector('[data-analytics-choice="deny"]');
   const context = {
     locale: settings.dataset.locale,
     projectId: settings.dataset.projectId,
@@ -180,9 +203,46 @@ function initializeAnalytics(settings) {
     document.head.append(script);
   }
 
+  function syncBannerLayout() {
+    if (!banner || banner.hidden) {
+      document.body.classList.remove('has-analytics-banner');
+      document.body.style.removeProperty('--analytics-banner-offset');
+      return;
+    }
+    document.body.classList.add('has-analytics-banner');
+    const height = Math.ceil(banner.getBoundingClientRect().height);
+    if (height > 0) {
+      document.body.style.setProperty('--analytics-banner-offset', `${height}px`);
+    }
+  }
+
+  function updateBanner() {
+    if (!banner) return;
+    let storedChoice = null;
+    let excluded = false;
+    try {
+      excluded = Boolean(localStorage.getItem(exclusionKey));
+      storedChoice = consentChoice(localStorage.getItem(consentKey));
+    } catch {
+      blockedByStorage = true;
+    }
+    const visible = shouldShowBanner({
+      enabled,
+      isPortfolioPage: isPortfolioPage(),
+      browserAllows: browserAllowsAnalytics(),
+      excluded,
+      blockedByStorage,
+      storedChoice,
+      kind: context.kind,
+    });
+    banner.hidden = !visible;
+    syncBannerLayout();
+  }
+
   function refresh() {
     const granted = consentGranted();
     status.textContent = granted ? settings.dataset.on : settings.dataset.off;
+    updateBanner();
     if (!observedView && isVisible()) {
       observedView = true;
       pendingView = granted;
@@ -210,6 +270,9 @@ function initializeAnalytics(settings) {
   if (location.hash === '#analytics-preferences') settings.open = true;
   allow?.addEventListener('click', () => setChoice('allow'));
   deny.addEventListener('click', () => setChoice('deny'));
+  bannerAllow?.addEventListener('click', () => setChoice('allow'));
+  bannerDeny?.addEventListener('click', () => setChoice('deny'));
+  window.addEventListener('resize', syncBannerLayout);
   window.addEventListener('storage', event => {
     if (event.key === consentKey || event.key === exclusionKey || event.key === null) {
       if ((event.key === consentKey && consentChoice(event.newValue) !== 'allow') ||

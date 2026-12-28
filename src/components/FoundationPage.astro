@@ -12,7 +12,7 @@ interface Props { locale: Locale; page: Page }
 const { locale, page } = Astro.props;
 const project = page.kind === 'project' ? projectBySlug.get(page.slug) : undefined;
 if (page.kind === 'project' && !project) throw new Error('Unknown project ' + page.slug);
-const title = page.kind === 'project' ? project!.name : messages[locale][page.kind];
+const title = page.kind === 'project' ? project!.name : messages[locale][page.kind as 'home' | 'projects' | 'resume' | 'privacy'];
 ---
 <BaseLayout {locale} {page} {title}>
   {page.kind === 'home' && <HomePage {locale} />}

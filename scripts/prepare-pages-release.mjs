@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { artifactFiles, verifyDist } from './artifact.mjs';
 import { productionDist, root } from './paths.mjs';
 import { sitePages } from '../src/i18n/static-paths.ts';
+import { isPrivacyPage } from '../src/i18n/routes.ts';
 
 const [analytics, output, ...extra] = process.argv.slice(2);
 if (!['false', 'true'].includes(analytics) || !output || extra.length) {
@@ -12,7 +13,7 @@ if (!['false', 'true'].includes(analytics) || !output || extra.length) {
 await verifyDist(root, productionDist, { production: true });
 
 const analyticsPages = new Map(sitePages.map(({ path, page }) => [
-  path.slice(1) + 'index.html', analytics === 'true' || page.kind === 'privacy' ? analytics : undefined,
+  path.slice(1) + 'index.html', analytics === 'true' || isPrivacyPage(page) ? analytics : undefined,
 ]));
 const files = {};
 for (const name of [...artifactFiles].sort()) {

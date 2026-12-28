@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import UniSearchAndroidPage from '../../../components/UniSearchAndroidPage.astro';
+import { uniSearchCopy } from '../../../i18n/unisearch-copy.ts';
+---
+<BaseLayout locale="en" page={{ kind: 'unisearch-android' }} title={uniSearchCopy.en.android.metaTitle}>
+  <UniSearchAndroidPage locale="en" />
+</BaseLayout>

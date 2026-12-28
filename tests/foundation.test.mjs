@@ -58,7 +58,18 @@ test('translated route targets preserve project identity and isolate production 
   assert.equal(routeFor('fr', { kind: 'project', slug: 'unisearch' }), '/fr/projects/unisearch/');
   assert.equal(routeFor('zh', { kind: 'project', slug: 'unisearch' }), '/zh/projects/unisearch/');
   assert.equal(routeFor('en', { kind: 'project', slug: 'easysave' }), '/projects/easysave/');
-  assert.equal(new Set(sitePages.map(({ path }) => path)).size, 45);
+  assert.equal(new Set(sitePages.map(({ path }) => path)).size, 59);
+  for (const path of [
+    '/unisearch/', '/fr/unisearch/', '/zh/unisearch/',
+    '/unisearch/android/', '/fr/unisearch/android/', '/zh/unisearch/android/',
+    '/unisearch/extension/', '/fr/unisearch/extension/', '/zh/unisearch/extension/',
+    '/unisearch/support/', '/fr/unisearch/support/', '/zh/unisearch/support/',
+    '/unisearch/privacy/extension/', '/zh/unisearch/privacy/extension/',
+  ]) {
+    assert.ok(sitePages.some(page => page.path === path), path);
+    assert.equal(isProtectedPath(path), false, path);
+  }
+  assert.equal(sitePages.some(page => page.path === '/fr/unisearch/privacy/extension/'), false);
   for (const locale of ['en', 'fr', 'zh']) {
     const path = routeFor(locale, { kind: 'privacy' });
     assert.ok(sitePages.some(page => page.locale === locale && page.path === path));

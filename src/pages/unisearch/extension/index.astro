@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import UniSearchExtensionPage from '../../../components/UniSearchExtensionPage.astro';
+import { uniSearchCopy } from '../../../i18n/unisearch-copy.ts';
+---
+<BaseLayout locale="en" page={{ kind: 'unisearch-extension' }} title={uniSearchCopy.en.extension.metaTitle}>
+  <UniSearchExtensionPage locale="en" />
+</BaseLayout>

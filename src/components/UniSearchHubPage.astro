@@ -1,0 +1,85 @@
+---
+import { routeFor, type Locale } from '../i18n/routes.ts';
+import { UNISEARCH_PLAY_URL, uniSearchCopy } from '../i18n/unisearch-copy.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = uniSearchCopy[locale];
+const hub = c.hub;
+const privacyRoute = routeFor(locale === 'zh' ? 'zh' : 'en', { kind: 'unisearch-privacy-extension' });
+const promoSrc = locale === 'zh'
+  ? '/images/projects/unisearch-extension/promo-marquee-zh-CN.svg'
+  : '/images/projects/unisearch-extension/promo-marquee-en.svg';
+---
+
+<section class="page-head">
+  <p class="eyebrow">{hub.eyebrow}</p>
+  <h1>{hub.title}</h1>
+  <p>{hub.intro}</p>
+  <nav class="unisearch-subnav" aria-label={c.nav.hub}>
+    <a class="filter active" href={routeFor(locale, { kind: 'unisearch-hub' })} aria-current="page">{c.nav.hub}</a>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-android' })}>{c.nav.android}</a>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-extension' })}>{c.nav.extension}</a>
+    <a class="filter" href={privacyRoute}>{c.nav.privacy}</a>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-support' })}>{c.nav.support}</a>
+  </nav>
+</section>
+
+<section class="section unisearch-hub-grid">
+  <article class="profile unisearch-card">
+    <p class="eyebrow">{hub.android.eyebrow}</p>
+    <div class="unisearch-card-head">
+      <img src="/images/projects/unisearch/feature-graphic-480w.webp" alt="UniSearch for Android" class="unisearch-android-thumb" width="480" height="234" loading="lazy" />
+      <h2>{hub.android.title}</h2>
+    </div>
+    <p class="unisearch-summary">{hub.android.summary}</p>
+    <ul class="feature-list">
+      {hub.android.features.map(item => <li>{item}</li>)}
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href={routeFor(locale, { kind: 'unisearch-android' })}>{hub.android.primaryCta}</a>
+      <a class="btn" href={UNISEARCH_PLAY_URL} target="_blank" rel="noopener noreferrer">{hub.android.secondaryCta} ↗</a>
+    </div>
+  </article>
+
+  <article class="profile unisearch-card">
+    <p class="eyebrow">{hub.extension.eyebrow}</p>
+    <div class="unisearch-card-head">
+      <img src={promoSrc} alt="UniSearch – Image & Screenshot Search" class="unisearch-android-thumb" width="1400" height="560" loading="lazy" />
+      <div class="unisearch-ext-row">
+        <img src="/images/projects/unisearch-extension/icon-128.png" alt="UniSearch browser extension icon" class="unisearch-ext-icon" width="44" height="44" />
+        <h2>{hub.extension.title}</h2>
+      </div>
+    </div>
+    <p class="unisearch-summary">{hub.extension.summary}</p>
+    <ul class="feature-list">
+      {hub.extension.features.map(item => <li>{item}</li>)}
+    </ul>
+    <p class="unisearch-status-line"><span class="status">{hub.extension.comingSoon}</span></p>
+    <div class="actions">
+      <a class="btn primary" href={routeFor(locale, { kind: 'unisearch-extension' })}>{hub.extension.primaryCta}</a>
+      <a class="btn" href={privacyRoute}>{hub.extension.secondaryCta}</a>
+    </div>
+  </article>
+</section>
+
+<section class="section unisearch-support-strip">
+  <p>{hub.supportCallout}</p>
+  <a class="btn" href={routeFor(locale, { kind: 'unisearch-support' })}>{c.nav.support} →</a>
+</section>
+
+<style>
+  .unisearch-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .unisearch-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .unisearch-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .unisearch-card-head { display: grid; gap: 12px; min-width: 0; }
+  .unisearch-ext-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .unisearch-android-thumb { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #0f172a; }
+  .unisearch-ext-icon { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #fff; padding: 5px; object-fit: contain; flex: none; }
+  .unisearch-summary { font-size: 14px; line-height: 1.55; }
+  .unisearch-card .feature-list { margin-top: 4px; font-size: 14px; flex: 1; }
+  .unisearch-status-line { margin-top: 4px; }
+  .unisearch-status-line .status { white-space: normal; display: inline-block; }
+  .unisearch-support-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 56px; }
+  @media (max-width: 850px) { .unisearch-hub-grid { grid-template-columns: 1fr; } }
+</style>

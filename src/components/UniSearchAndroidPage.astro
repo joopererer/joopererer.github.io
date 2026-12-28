@@ -1,0 +1,75 @@
+---
+import { routeFor, type Locale } from '../i18n/routes.ts';
+import { UNISEARCH_PLAY_URL, uniSearchCopy } from '../i18n/unisearch-copy.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = uniSearchCopy[locale];
+const a = c.android;
+const privacyRoute = routeFor(locale === 'zh' ? 'zh' : 'en', { kind: 'unisearch-privacy-extension' });
+const shots = [
+  { src: '/images/projects/unisearch/02-ai-search.webp', alt: 'UniSearch Android local AI search' },
+  { src: '/images/projects/unisearch/03-hybrid-search.webp', alt: 'UniSearch Android hybrid search' },
+  { src: '/images/projects/unisearch/06-offline-ocr.webp', alt: 'UniSearch Android offline OCR' },
+  { src: '/images/projects/unisearch/07-on-device-ai.webp', alt: 'UniSearch Android on-device AI models' },
+];
+---
+
+<section class="page-head">
+  <p class="eyebrow">{a.eyebrow}</p>
+  <h1>{a.title}</h1>
+  <p>{a.intro}</p>
+  <nav class="unisearch-subnav" aria-label={c.nav.hub}>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-hub' })}>{c.nav.hub}</a>
+    <a class="filter active" href={routeFor(locale, { kind: 'unisearch-android' })} aria-current="page">{c.nav.android}</a>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-extension' })}>{c.nav.extension}</a>
+    <a class="filter" href={privacyRoute}>{c.nav.privacy}</a>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-support' })}>{c.nav.support}</a>
+  </nav>
+</section>
+
+<section class="section">
+  <p><span class="status" data-status="Released">{a.status}</span></p>
+  <div class="actions">
+    <a class="btn primary" href={UNISEARCH_PLAY_URL} target="_blank" rel="noopener noreferrer">{a.playCta} ↗</a>
+    <a class="btn" href={routeFor(locale, { kind: 'project', slug: 'unisearch' })}>{a.projectDetailCta}</a>
+    <a class="btn" href={routeFor(locale, { kind: 'unisearch-support' })}>{a.supportLink}</a>
+  </div>
+
+  <div class="unisearch-features-box">
+    <h2>{a.featuresTitle}</h2>
+    <ul class="feature-list">
+      {a.features.map(item => <li>{item}</li>)}
+    </ul>
+  </div>
+
+  <aside class="info-panel unisearch-note">
+    <p>{a.privacyNote}</p>
+    <div class="actions">
+      <a class="link-arrow" href="https://joopererer.github.io/unisearch-docs/privacy.html" target="_blank" rel="noopener noreferrer">Android privacy policy (Google Play) ↗</a>
+      <a class="link-arrow" href={privacyRoute}>{a.privacyAction} →</a>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <h2>{a.galleryTitle}</h2>
+  <div class="unisearch-shot-grid">
+    {shots.map(shot => (
+      <figure class="unisearch-shot">
+        <img src={shot.src} alt={shot.alt} width="480" height="853" loading="lazy" />
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .unisearch-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .unisearch-features-box { margin-top: 28px; }
+  .unisearch-features-box h2 { margin-bottom: 12px; font-size: 22px; }
+  .unisearch-note { margin-top: 24px; display: grid; gap: 8px; }
+  .unisearch-shot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .unisearch-shot { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); }
+  .unisearch-shot img { width: 100%; height: auto; display: block; }
+  @media (max-width: 850px) { .unisearch-shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

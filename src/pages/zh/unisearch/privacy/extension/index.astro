@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import UniSearchPrivacyExtensionPage from '../../../../../components/UniSearchPrivacyExtensionPage.astro';
+import { uniSearchExtPrivacyCopy } from '../../../../../i18n/unisearch-privacy-copy.ts';
+---
+<BaseLayout locale="zh" page={{ kind: 'unisearch-privacy-extension' }} title={uniSearchExtPrivacyCopy.zh.metaTitle}>
+  <UniSearchPrivacyExtensionPage locale="zh" />
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import UniSearchSupportPage from '../../../../components/UniSearchSupportPage.astro';
+import { localizedPaths } from '../../../../i18n/static-paths.ts';
+import type { Locale } from '../../../../i18n/routes.ts';
+import { uniSearchCopy } from '../../../../i18n/unisearch-copy.ts';
+export const getStaticPaths = localizedPaths;
+const { locale } = Astro.props as { locale: Locale };
+---
+<BaseLayout {locale} page={{ kind: 'unisearch-support' }} title={uniSearchCopy[locale].support.metaTitle}>
+  <UniSearchSupportPage {locale} />
+</BaseLayout>

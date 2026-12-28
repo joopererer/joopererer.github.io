@@ -925,6 +925,45 @@
       "privacy": "Portfolio name and public domain only",
       "license": "Site-owned visual identity",
       "disclosure": "Site-wide sharing card"
+    },
+    "unisearch-extension/icon-128.png": {
+      "path": "/images/projects/unisearch-extension/icon-128.png",
+      "kind": "image",
+      "width": 128,
+      "height": 128,
+      "bytes": 4985,
+      "sha256": "61a6b690637c38ca72f74143fc61e18142151ed15690f4424c9b55a4566898ed",
+      "version": "v0.2.0 RC",
+      "source": "uni_search_plugin/docs/store-assets/graphics/icon-128.png",
+      "privacy": "Product icon only",
+      "license": "Owner launcher artwork",
+      "disclosure": null
+    },
+    "unisearch-extension/promo-marquee-en.svg": {
+      "path": "/images/projects/unisearch-extension/promo-marquee-en.svg",
+      "kind": "image",
+      "width": 1400,
+      "height": 560,
+      "bytes": 1080,
+      "sha256": "64061a700440f924f4307bfba5e95a75d2cbf00becbbd1da32c0fcdbaf6830f8",
+      "version": "v0.2.0 RC",
+      "source": "uni_search_plugin/docs/store-assets/sources/promo-marquee-en-1400x560.svg",
+      "privacy": "Editable vector promo template; no user data",
+      "license": "Site/product-owned promotional artwork",
+      "disclosure": "Promotional artwork; separate from application screenshots"
+    },
+    "unisearch-extension/promo-marquee-zh-CN.svg": {
+      "path": "/images/projects/unisearch-extension/promo-marquee-zh-CN.svg",
+      "kind": "image",
+      "width": 1400,
+      "height": 560,
+      "bytes": 1114,
+      "sha256": "e6b0af60a9e094333fe17402aa50b31060164973af288de8655b99598c2d60e3",
+      "version": "v0.2.0 RC",
+      "source": "uni_search_plugin/docs/store-assets/sources/promo-marquee-zh-CN-1400x560.svg",
+      "privacy": "Editable vector promo template; no user data",
+      "license": "Site/product-owned promotional artwork",
+      "disclosure": "Promotional artwork; separate from application screenshots"
     }
   },
   "pdfs": {

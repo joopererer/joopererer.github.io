@@ -1,0 +1,106 @@
+---
+import { routeFor } from '../i18n/routes.ts';
+import { uniSearchExtPrivacyCopy } from '../i18n/unisearch-privacy-copy.ts';
+
+interface Props { locale: 'en' | 'zh' }
+const { locale } = Astro.props;
+const p = uniSearchExtPrivacyCopy[locale];
+const switchLang = locale === 'en' ? 'zh-CN' : 'en';
+---
+
+<section class="page-head">
+  <p class="eyebrow">UniSearch · Browser Extension</p>
+  <h1>{p.title}</h1>
+  <p>{p.intro}</p>
+  <div class="actions">
+    <a class="btn primary" href={p.switchUrl} lang={switchLang}>{p.switchLabel}</a>
+    <a class="btn" href={routeFor(locale, { kind: 'unisearch-extension' })}>{p.backToExtension}</a>
+    <a class="btn" href={routeFor(locale, { kind: 'unisearch-support' })}>{p.backToSupport}</a>
+  </div>
+</section>
+
+<article class="privacy-doc">
+  {p.statusBanner && (
+    <aside class="info-panel draft-banner" role="note">
+      <p>{p.statusBanner}</p>
+    </aside>
+  )}
+
+  <dl class="info-panel meta-list">
+    {p.metadata.map(item => (
+      <div class="meta-row">
+        <dt>{item.label}</dt>
+        <dd>{item.url ? <a href={item.url} target={item.url.startsWith('http') ? '_blank' : undefined} rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}>{item.value}</a> : item.value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  {p.sections.map(section => (
+    <section class="policy-section">
+      <h2>{section.title}</h2>
+      {section.paragraphs?.map(text => <p>{text}</p>)}
+      {section.bullets && (
+        <ul class="feature-list">
+          {section.bullets.map(item => <li>{item}</li>)}
+        </ul>
+      )}
+      {section.note && (
+        <aside class="info-panel policy-note">
+          <p>{section.note}</p>
+        </aside>
+      )}
+      {section.table && (
+        <div class="table-wrap">
+          <table class="policy-table">
+            <thead>
+              <tr>
+                {section.table.headers.map(h => <th scope="col">{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map(row => (
+                <tr>
+                  {row.map(cell => <td>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {section.table.caption && <p class="table-caption">{section.table.caption}</p>}
+        </div>
+      )}
+      {section.links && (
+        <ul class="feature-list">
+          {section.links.map(link => (
+            <li>
+              <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+              {link.note ? <span class="link-note"> — {link.note}</span> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+</article>
+
+<style>
+  .privacy-doc { max-width: 78ch; padding-bottom: 64px; display: grid; gap: 24px; }
+  .draft-banner { border-color: var(--accent); background: var(--soft); }
+  .draft-banner p { color: var(--ink); font-size: 14px; }
+  .meta-list { display: grid; gap: 10px; }
+  .meta-row { display: grid; grid-template-columns: 160px 1fr; gap: 10px; align-items: baseline; }
+  .meta-list dt { margin: 0; font-size: 12px; font-weight: 650; color: var(--muted); }
+  .meta-list dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+  .meta-list a, .policy-section a { color: var(--accent); text-decoration: underline; }
+  .policy-section { display: grid; gap: 10px; }
+  .policy-section h2 { font-size: 22px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .policy-section p { font-size: 15px; line-height: 1.65; }
+  .policy-note { padding: 14px 18px; }
+  .policy-note p { font-size: 14px; color: var(--ink); }
+  .table-wrap { overflow-x: auto; }
+  .policy-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .policy-table th, .policy-table td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .policy-table th { background: var(--soft); font-weight: 650; color: var(--ink); }
+  .table-caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .link-note { color: var(--muted); font-size: 13px; }
+  @media (max-width: 600px) { .meta-row { grid-template-columns: 1fr; gap: 2px; } }
+</style>

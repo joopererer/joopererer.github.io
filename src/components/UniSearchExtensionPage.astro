@@ -1,0 +1,89 @@
+---
+import { routeFor, type Locale } from '../i18n/routes.ts';
+import { UNISEARCH_DOCS_URL, UNISEARCH_ISSUES_URL, uniSearchCopy } from '../i18n/unisearch-copy.ts';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = uniSearchCopy[locale];
+const e = c.extension;
+const privacyEn = routeFor('en', { kind: 'unisearch-privacy-extension' });
+const privacyZh = routeFor('zh', { kind: 'unisearch-privacy-extension' });
+const privacyDefault = locale === 'zh' ? privacyZh : privacyEn;
+---
+
+<section class="page-head">
+  <p class="eyebrow">{e.eyebrow}</p>
+  <div class="unisearch-ext-title">
+    <img src="/images/projects/unisearch-extension/icon-128.png" alt="UniSearch browser extension icon" width="56" height="56" class="unisearch-ext-icon" />
+    <h1>{e.title}</h1>
+  </div>
+  <p>{e.intro}</p>
+  <nav class="unisearch-subnav" aria-label={c.nav.hub}>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-hub' })}>{c.nav.hub}</a>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-android' })}>{c.nav.android}</a>
+    <a class="filter active" href={routeFor(locale, { kind: 'unisearch-extension' })} aria-current="page">{c.nav.extension}</a>
+    <a class="filter" href={privacyDefault}>{c.nav.privacy}</a>
+    <a class="filter" href={routeFor(locale, { kind: 'unisearch-support' })}>{c.nav.support}</a>
+  </nav>
+</section>
+
+<section class="section">
+  <div class="unisearch-badges">
+    <span class="status">{e.versionLabel}</span>
+    <span class="status">{e.chromeStatus}</span>
+    <span class="status">{e.edgeStatus}</span>
+  </div>
+  <p class="unisearch-muted">{e.comingSoonNote}</p>
+  <div class="actions">
+    <a class="btn primary" href={privacyDefault}>{c.nav.privacy}</a>
+    <a class="btn" href={UNISEARCH_DOCS_URL} target="_blank" rel="noopener noreferrer">{e.docsLink} ↗</a>
+    <a class="btn" href={UNISEARCH_ISSUES_URL} target="_blank" rel="noopener noreferrer">{e.supportLink} ↗</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>{e.visualTitle}</h2>
+  <p class="unisearch-muted">{e.visualNote}</p>
+  <figure class="unisearch-promo">
+    <img src={e.promoPath} alt={e.promoAlt} width="1400" height="560" />
+  </figure>
+  <p class="gallery-note">{e.screenshotsNote}</p>
+</section>
+
+<section class="section">
+  <h2>{e.featuresTitle}</h2>
+  <div class="unisearch-feature-grid">
+    {e.features.map(f => (
+      <article class="career-item">
+        <h3>{f.title}</h3>
+        <p>{f.detail}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section">
+  <div class="info-panel">
+    <h2>{e.privacyTitle}</h2>
+    <p class="unisearch-summary">{e.privacySummary}</p>
+    <div class="actions">
+      <a class="btn" href={privacyEn}>{e.privacyEn}</a>
+      <a class="btn" href={privacyZh} lang="zh-CN">{e.privacyZh}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .unisearch-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .unisearch-ext-title { display: flex; align-items: center; gap: 16px; }
+  .unisearch-ext-icon { width: 56px; height: 56px; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 6px; object-fit: contain; flex: none; }
+  .unisearch-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .unisearch-badges .status { white-space: normal; }
+  .unisearch-muted { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .unisearch-promo { margin: 18px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0f172a; }
+  .unisearch-promo img { width: 100%; height: auto; display: block; }
+  .unisearch-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .unisearch-summary { margin-top: 8px; font-size: 14px; line-height: 1.55; }
+  @media (max-width: 850px) { .unisearch-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .unisearch-feature-grid { grid-template-columns: 1fr; } .unisearch-ext-title { flex-direction: column; align-items: flex-start; gap: 10px; } }
+</style>

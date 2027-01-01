@@ -1,6 +1,6 @@
 ---
 import { routeFor, type Locale } from '../i18n/routes.ts';
-import { UNISEARCH_PLAY_URL, uniSearchCopy } from '../i18n/unisearch-copy.ts';
+import { UNISEARCH_EDGE_URL, UNISEARCH_PLAY_URL, uniSearchCopy } from '../i18n/unisearch-copy.ts';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -8,8 +8,8 @@ const c = uniSearchCopy[locale];
 const hub = c.hub;
 const privacyRoute = routeFor(locale === 'zh' ? 'zh' : 'en', { kind: 'unisearch-privacy-extension' });
 const promoSrc = locale === 'zh'
-  ? '/images/projects/unisearch-extension/promo-marquee-zh-CN.svg'
-  : '/images/projects/unisearch-extension/promo-marquee-en.svg';
+  ? '/images/projects/unisearch-extension/promo-marquee-zh-CN.png'
+  : '/images/projects/unisearch-extension/promo-marquee-en.png';
 ---
 
 <section class="page-head">
@@ -58,6 +58,7 @@ const promoSrc = locale === 'zh'
     <p class="unisearch-status-line"><span class="status">{hub.extension.comingSoon}</span></p>
     <div class="actions">
       <a class="btn primary" href={routeFor(locale, { kind: 'unisearch-extension' })}>{hub.extension.primaryCta}</a>
+      <a class="btn" href={UNISEARCH_EDGE_URL} target="_blank" rel="noopener noreferrer">{c.extension.edgeCta} ↗</a>
       <a class="btn" href={privacyRoute}>{hub.extension.secondaryCta}</a>
     </div>
   </article>

@@ -939,29 +939,29 @@
       "license": "Owner launcher artwork",
       "disclosure": null
     },
-    "unisearch-extension/promo-marquee-en.svg": {
-      "path": "/images/projects/unisearch-extension/promo-marquee-en.svg",
+    "unisearch-extension/promo-marquee-en.png": {
+      "path": "/images/projects/unisearch-extension/promo-marquee-en.png",
       "kind": "image",
       "width": 1400,
       "height": 560,
-      "bytes": 1080,
-      "sha256": "64061a700440f924f4307bfba5e95a75d2cbf00becbbd1da32c0fcdbaf6830f8",
-      "version": "v0.2.0 RC",
-      "source": "uni_search_plugin/docs/store-assets/sources/promo-marquee-en-1400x560.svg",
-      "privacy": "Editable vector promo template; no user data",
+      "bytes": 45424,
+      "sha256": "1f25fb36efea730c4aa74a875dffab7e8e57ff7addf0aadec43666bdbcc27930",
+      "version": "Obsidian Brand Rev B",
+      "source": "uni_search_plugin/docs/store-assets/graphics/final/en/promo-marquee-1400x560.png",
+      "privacy": "Promotional banner artwork; no user data",
       "license": "Site/product-owned promotional artwork",
       "disclosure": "Promotional artwork; separate from application screenshots"
     },
-    "unisearch-extension/promo-marquee-zh-CN.svg": {
-      "path": "/images/projects/unisearch-extension/promo-marquee-zh-CN.svg",
+    "unisearch-extension/promo-marquee-zh-CN.png": {
+      "path": "/images/projects/unisearch-extension/promo-marquee-zh-CN.png",
       "kind": "image",
       "width": 1400,
       "height": 560,
-      "bytes": 1114,
-      "sha256": "e6b0af60a9e094333fe17402aa50b31060164973af288de8655b99598c2d60e3",
-      "version": "v0.2.0 RC",
-      "source": "uni_search_plugin/docs/store-assets/sources/promo-marquee-zh-CN-1400x560.svg",
-      "privacy": "Editable vector promo template; no user data",
+      "bytes": 44018,
+      "sha256": "7f29c67e2be0cf850bc2a8d6e7a2746b584793d30adf5be9d8d026fa49621c58",
+      "version": "Obsidian Brand Rev B",
+      "source": "uni_search_plugin/docs/store-assets/graphics/final/zh-CN/promo-marquee-1400x560.png",
+      "privacy": "Promotional banner artwork; no user data",
       "license": "Site/product-owned promotional artwork",
       "disclosure": "Promotional artwork; separate from application screenshots"
     }

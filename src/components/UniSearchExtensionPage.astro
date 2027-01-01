@@ -1,6 +1,6 @@
 ---
 import { routeFor, type Locale } from '../i18n/routes.ts';
-import { UNISEARCH_DOCS_URL, UNISEARCH_ISSUES_URL, uniSearchCopy } from '../i18n/unisearch-copy.ts';
+import { UNISEARCH_DOCS_URL, UNISEARCH_EDGE_URL, UNISEARCH_ISSUES_URL, uniSearchCopy } from '../i18n/unisearch-copy.ts';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -35,7 +35,8 @@ const privacyDefault = locale === 'zh' ? privacyZh : privacyEn;
   </div>
   <p class="unisearch-muted">{e.comingSoonNote}</p>
   <div class="actions">
-    <a class="btn primary" href={privacyDefault}>{c.nav.privacy}</a>
+    <a class="btn primary" href={UNISEARCH_EDGE_URL} target="_blank" rel="noopener noreferrer">{e.edgeCta} ↗</a>
+    <a class="btn" href={privacyDefault}>{c.nav.privacy}</a>
     <a class="btn" href={UNISEARCH_DOCS_URL} target="_blank" rel="noopener noreferrer">{e.docsLink} ↗</a>
     <a class="btn" href={UNISEARCH_ISSUES_URL} target="_blank" rel="noopener noreferrer">{e.supportLink} ↗</a>
   </div>
@@ -80,7 +81,7 @@ const privacyDefault = locale === 'zh' ? privacyZh : privacyEn;
   .unisearch-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .unisearch-badges .status { white-space: normal; }
   .unisearch-muted { margin-top: 8px; font-size: 14px; color: var(--muted); }
-  .unisearch-promo { margin: 18px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0f172a; }
+  .unisearch-promo { margin: 18px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #111114; }
   .unisearch-promo img { width: 100%; height: auto; display: block; }
   .unisearch-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
   .unisearch-summary { margin-top: 8px; font-size: 14px; line-height: 1.55; }
